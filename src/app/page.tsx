@@ -1,8 +1,17 @@
 
+'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Library, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
+import { Card, CardContent } from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
+import React from 'react';
 
 const Logo = () => (
   <div className="flex items-center gap-2">
@@ -12,6 +21,10 @@ const Logo = () => (
 );
 
 export default function LandingPage() {
+    const plugin = React.useRef(
+        Autoplay({ delay: 2000, stopOnInteraction: true })
+    )
+
   return (
     <div className="flex flex-col min-h-screen">
       <div className="flex-1 flex items-center justify-center p-4">
@@ -65,34 +78,59 @@ export default function LandingPage() {
             </section>
             
             <section className="w-full pb-16 md:pb-24 lg:pb-32 pt-16">
-              <div className="container px-4 md:px-6">
-                <div className="relative group h-[675px] flex items-center justify-center">
-                  <Image
-                      src="https://picsum.photos/1200/675?grayscale&blur=1"
-                      width="1200"
-                      height="675"
-                      alt="Dashboard Preview 2"
-                      data-ai-hint="dashboard user interface"
-                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
-                  />
-                   <Image
-                      src="https://picsum.photos/1200/675?grayscale"
-                      width="1200"
-                      height="675"
-                      alt="Dashboard Preview 3"
-                      data-ai-hint="analytics chart"
-                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
-                  />
-                  <Image
-                      src="https://picsum.photos/1200/675"
-                      width="1200"
-                      height="675"
-                      alt="Dashboard Preview"
-                      data-ai-hint="dashboard user interface"
-                      className="w-full max-w-5xl rounded-xl shadow-2xl relative z-10 transition-all duration-300 group-hover:scale-105"
-                  />
+                <div className="container px-4 md:px-6">
+                    <Carousel
+                    plugins={[plugin.current]}
+                    className="w-full max-w-5xl mx-auto"
+                    onMouseEnter={plugin.current.stop}
+                    onMouseLeave={plugin.current.reset}
+                    >
+                    <CarouselContent>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
+                                     <Image
+                                        src="https://picsum.photos/1200/600"
+                                        width="1200"
+                                        height="600"
+                                        alt="Dashboard Preview"
+                                        data-ai-hint="dashboard user interface"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/1200/600?grayscale"
+                                        width="1200"
+                                        height="600"
+                                        alt="Dashboard Preview 2"
+                                        data-ai-hint="analytics chart"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
+                                     <Image
+                                        src="https://picsum.photos/1200/600?blur=1"
+                                        width="1200"
+                                        height="600"
+                                        alt="Dashboard Preview 3"
+                                        data-ai-hint="dashboard user interface"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                    </CarouselContent>
+                    </Carousel>
                 </div>
-              </div>
             </section>
 
             <section id="features" className="w-full py-16 md:py-24 lg:py-32 bg-gray-50/50">

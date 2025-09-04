@@ -6,17 +6,10 @@ import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Search, Bell, LogOut, Settings, PanelLeft, Library, LifeBuoy, User } from "lucide-react";
+import { Search, Bell, LogOut, Settings, Library, LifeBuoy, User } from "lucide-react";
 import Image from "next/image";
-import { usePathname } from 'next/navigation';
-import { cn } from '@/lib/utils';
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet"
-import { DashboardSidebar } from './sidebar';
 import { Input } from "@/components/ui/input";
+
 
 
 function OmniBizLogo({ inSheet = false }: { inSheet?: boolean }) {
@@ -30,36 +23,11 @@ function OmniBizLogo({ inSheet = false }: { inSheet?: boolean }) {
   );
 }
 
-const navLinks = [
-  { href: '/dashboard', label: 'Overview' },
-  { href: '/dashboard/customers', label: 'Customers' },
-  { href: '/dashboard/products', label: 'Products' },
-  { href: '/dashboard/analytics', label: 'Analytics' },
-];
-
 export function DashboardHeader() {
-  const pathname = usePathname();
-
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6">
       <div className="flex items-center gap-4">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="lg:hidden">
-              <PanelLeft className="h-5 w-5" />
-              <span className="sr-only">Toggle navigation menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="p-0">
-             <div className="flex h-full max-h-screen flex-col gap-2">
-                <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-                    <OmniBizLogo inSheet={true} />
-                </div>
-                <DashboardSidebar isSheet={true} />
-             </div>
-          </SheetContent>
-        </Sheet>
-
+        <OmniBizLogo />
         <div className="w-full max-w-md">
             <form>
                 <div className="relative">

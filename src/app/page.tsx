@@ -41,11 +41,11 @@ export default function LandingPage() {
           <main className="flex-1">
             <section className="w-full py-8 md:py-16 lg:py-24">
               <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center space-y-4 text-center">
+                <div className="flex flex-col items-center text-center">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
                     Unified Business Management for the Modern Entrepreneur
                   </h1>
-                  <p className="max-w-[700px] text-muted-foreground md:text-xl">
+                  <p className="max-w-[700px] text-muted-foreground md:text-xl mt-4">
                     OmniBiz provides an all-in-one Point of Sale (POS) and management system to centralize your operations, from sales and inventory to customer data and analytics.
                   </p>
                   <div className="flex flex-col gap-4 min-[400px]:flex-row pt-4">

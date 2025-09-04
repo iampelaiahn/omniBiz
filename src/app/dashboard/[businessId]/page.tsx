@@ -2,12 +2,14 @@
 'use client';
 
 import { useMemo } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { businessTypes } from '@/lib/business-types';
 import { Card, CardContent } from '@/components/ui/card';
 
-export default function BusinessDetailsPage({ params }: { params: { businessId: string } }) {
-  const business = useMemo(() => businessTypes.find(b => b.id === params.businessId), [params.businessId]);
+export default function BusinessDetailsPage() {
+  const params = useParams();
+  const businessId = params.businessId as string;
+  const business = useMemo(() => businessTypes.find(b => b.id === businessId), [businessId]);
 
   if (!business) {
     notFound();

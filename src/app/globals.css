@@ -104,6 +104,19 @@ body {
     animation: shimmer 3s infinite;
   }
 
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes blink {
     0%, 100% {
       box-shadow: 0 0 5px hsl(var(--chart-4)), 0 0 10px hsl(var(--chart-4));

@@ -4,7 +4,7 @@ export const Logo = ({ className }: { className?: string }) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 256 256"
-      className={cn("h-6 w-6", className)}
+      className={cn("h-6 w-6 animate-spin-slow", className)}
     >
       <defs>
         <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">

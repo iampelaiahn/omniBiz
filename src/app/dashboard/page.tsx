@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { ArrowUpRight, DollarSign, Users, CreditCard, Activity, Calendar as CalendarIcon, Download, TrendingUp, TrendingDown, MoreHorizontal } from 'lucide-react';
@@ -233,45 +234,6 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
-       <Card>
-        <CardHeader>
-          <CardTitle>Recent Sales</CardTitle>
-          <CardDescription>
-            You made 265 sales this month.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Customer</TableHead>
-                        <TableHead className="text-right">Amount</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {recentSales.map((sale, index) => (
-                    <TableRow key={index}>
-                        <TableCell>
-                            <div className="flex items-center gap-4">
-                                <Avatar className="h-9 w-9">
-                                    <AvatarImage src={sale.avatar} alt="Avatar" />
-                                    <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <div className="font-medium">{sale.name}</div>
-                                    <div className="text-sm text-muted-foreground">{sale.email}</div>
-                                </div>
-                            </div>
-                        </TableCell>
-                        <TableCell className="text-right font-medium">{sale.amount}</TableCell>
-                    </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </CardContent>
-      </Card>
-
     </div>
   );
 }

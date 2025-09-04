@@ -87,18 +87,22 @@ export default function FreightLogisticsPage() {
                 </Button>
             </div>
 
-             <div className="relative w-full h-64 rounded-lg overflow-hidden">
-                <Image
-                    src="https://picsum.photos/1200/400"
-                    alt="Freight truck on a highway"
-                    fill
-                    className="object-cover"
-                    data-ai-hint="freight truck"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6">
-                    <h2 className="text-2xl font-bold text-white">Real-Time Fleet Overview</h2>
-                    <p className="text-white/80">Monitor your entire fleet at a glance.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="relative w-full h-64 rounded-lg overflow-hidden">
+                    <Image
+                        src="https://picsum.photos/600/400"
+                        alt="Freight truck on a highway"
+                        fill
+                        className="object-cover"
+                        data-ai-hint="freight truck"
+                    />
+                </div>
+                <div className="flex flex-col justify-center">
+                    <h2 className="text-2xl font-bold">Real-Time Fleet Overview</h2>
+                    <p className="text-muted-foreground mt-2">
+                        Monitor your entire fleet at a glance. Get real-time updates on location, status, and driver performance to ensure optimal efficiency and on-time deliveries.
+                    </p>
+                    <Button variant="outline" className="mt-4 w-fit">View Fleet Map</Button>
                 </div>
             </div>
 

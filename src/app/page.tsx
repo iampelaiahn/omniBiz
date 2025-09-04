@@ -79,57 +79,18 @@ export default function LandingPage() {
             
             <section className="w-full pb-16 md:pb-24 lg:pb-32 pt-16">
                 <div className="container px-4 md:px-6">
-                    <Carousel
-                    plugins={[plugin.current]}
-                    className="w-full max-w-5xl mx-auto"
-                    onMouseEnter={plugin.current.stop}
-                    onMouseLeave={plugin.current.reset}
-                    >
-                    <CarouselContent>
-                        <CarouselItem>
-                            <Card>
-                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
-                                     <Image
-                                        src="https://picsum.photos/1200/600"
-                                        width="1200"
-                                        height="600"
-                                        alt="Dashboard Preview"
-                                        data-ai-hint="dashboard user interface"
-                                        className="w-full h-full object-cover rounded-xl"
-                                    />
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                        <CarouselItem>
-                            <Card>
-                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
-                                    <Image
-                                        src="https://picsum.photos/1200/600?grayscale"
-                                        width="1200"
-                                        height="600"
-                                        alt="Dashboard Preview 2"
-                                        data-ai-hint="analytics chart"
-                                        className="w-full h-full object-cover rounded-xl"
-                                    />
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                        <CarouselItem>
-                            <Card>
-                                <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
-                                     <Image
-                                        src="https://picsum.photos/1200/600?blur=1"
-                                        width="1200"
-                                        height="600"
-                                        alt="Dashboard Preview 3"
-                                        data-ai-hint="dashboard user interface"
-                                        className="w-full h-full object-cover rounded-xl"
-                                    />
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                    </CarouselContent>
-                    </Carousel>
+                    <Card>
+                        <CardContent className="flex aspect-[2/1] items-center justify-center p-0">
+                                <Image
+                                src="https://picsum.photos/1200/600"
+                                width="1200"
+                                height="600"
+                                alt="Dashboard Preview"
+                                data-ai-hint="dashboard user interface"
+                                className="w-full h-full object-cover rounded-xl"
+                            />
+                        </CardContent>
+                    </Card>
                 </div>
             </section>
 
@@ -173,31 +134,58 @@ export default function LandingPage() {
                       </li>
                     </ul>
                   </div>
-                   <div className="relative group h-[400px] flex items-center justify-center lg:h-[600px]">
-                      <Image
-                          src="https://picsum.photos/800/600?grayscale&blur=1"
-                          width="800"
-                          height="600"
-                          alt="Feature Preview 2"
-                          data-ai-hint="dashboard analytics"
-                          className="w-full max-w-2xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
-                      />
-                       <Image
-                          src="https://picsum.photos/800/600?grayscale"
-                          width="800"
-                          height="600"
-                          alt="Feature Preview 3"
-                          data-ai-hint="mobile app screen"
-                          className="w-full max-w-2xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
-                      />
-                      <Image
-                          src="https://picsum.photos/800/600"
-                          width="800"
-                          height="600"
-                          alt="Feature Preview"
-                          data-ai-hint="team collaboration"
-                          className="w-full max-w-2xl rounded-xl shadow-2xl relative z-10 transition-all duration-300 group-hover:scale-105"
-                      />
+                   <div className="w-full max-w-2xl mx-auto">
+                      <Carousel
+                        plugins={[plugin.current]}
+                        className="w-full"
+                        onMouseEnter={plugin.current.stop}
+                        onMouseLeave={plugin.current.reset}
+                        >
+                        <CarouselContent>
+                            <CarouselItem>
+                                <Card>
+                                    <CardContent className="flex aspect-square items-center justify-center p-0">
+                                        <Image
+                                            src="https://picsum.photos/800/800"
+                                            width="800"
+                                            height="800"
+                                            alt="Feature 1"
+                                            data-ai-hint="dashboard analytics"
+                                            className="w-full h-full object-cover rounded-xl"
+                                        />
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                            <CarouselItem>
+                                <Card>
+                                    <CardContent className="flex aspect-square items-center justify-center p-0">
+                                        <Image
+                                            src="https://picsum.photos/800/800?grayscale"
+                                            width="800"
+                                            height="800"
+                                            alt="Feature 2"
+                                            data-ai-hint="mobile app screen"
+                                            className="w-full h-full object-cover rounded-xl"
+                                        />
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                            <CarouselItem>
+                                <Card>
+                                    <CardContent className="flex aspect-square items-center justify-center p-0">
+                                        <Image
+                                            src="https://picsum.photos/800/800?blur=1"
+                                            width="800"
+                                            height="800"
+                                            alt="Feature 3"
+                                            data-ai-hint="team collaboration"
+                                            className="w-full h-full object-cover rounded-xl"
+                                        />
+                                    </CardContent>
+                                </Card>
+                            </CarouselItem>
+                        </CarouselContent>
+                      </Carousel>
                     </div>
                 </div>
               </div>

@@ -103,7 +103,7 @@ export default function LandingPage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="rounded-full">
-                  <Link href="#">
+                  <Link href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
                     Watch Video
                   </Link>
                 </Button>

@@ -73,7 +73,7 @@ export default function LandingPage() {
                       height="675"
                       alt="Dashboard Preview 2"
                       data-ai-hint="dashboard user interface"
-                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0"
+                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
                   />
                    <Image
                       src="https://picsum.photos/1200/675?grayscale"
@@ -81,7 +81,7 @@ export default function LandingPage() {
                       height="675"
                       alt="Dashboard Preview 3"
                       data-ai-hint="analytics chart"
-                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0"
+                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
                   />
                   <Image
                       src="https://picsum.photos/1200/675"

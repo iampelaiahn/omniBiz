@@ -43,10 +43,10 @@ export default function LandingPage() {
               <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center space-y-6 text-center">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-                    Surface hidden customer pains, effortlessly
+                    Unified Business Management for the Modern Entrepreneur
                   </h1>
                   <p className="max-w-[700px] text-muted-foreground md:text-xl">
-                    Centralize all customer feedback, and instantly categorize and reveal the underlying drivers of negative customer experience across user journey to minimize churn.
+                    OmniBiz provides an all-in-one Point of Sale (POS) and management system to centralize your operations, from sales and inventory to customer data and analytics.
                   </p>
                   <div className="flex flex-col gap-4 min-[400px]:flex-row">
                     <Button asChild size="lg" className="bg-black text-white hover:bg-black/80 rounded-full">

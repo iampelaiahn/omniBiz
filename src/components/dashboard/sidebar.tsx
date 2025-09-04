@@ -50,7 +50,7 @@ export function DashboardSidebar() {
   const businesses = businessTypes.filter(b => selectedBusinesses.includes(b.id));
 
   return (
-    <Sidebar collapsible="icon" className="border-r bg-muted/40">
+    <Sidebar collapsible="icon" className="border-r bg-sidebar">
         <SidebarHeader>
              <div className="flex items-center justify-between">
                 <Logo />
@@ -121,16 +121,16 @@ export function DashboardSidebar() {
                 </SidebarGroup>
             </SidebarMenu>
         </SidebarContent>
-         <SidebarFooter className='gap-4'>
+         <SidebarFooter className='gap-2'>
             <div className={cn("p-2", state === 'collapsed' && 'p-0')}>
               <Card className={cn(state === 'collapsed' ? "bg-transparent border-none" : "bg-primary/10 border-primary/20 text-center")}>
-                <CardHeader className={cn(state === 'collapsed' && 'hidden')}>
-                    <CardTitle className="text-base text-primary">Upgrade to Pro</CardTitle>
+                <CardHeader className={cn("p-3", state === 'collapsed' && 'hidden')}>
+                    <CardTitle className="text-sm font-medium text-primary">Upgrade to Pro</CardTitle>
                     <CardDescription className="text-xs">
-                        Unlock all features and get unlimited access to our support team.
+                        Unlock all features.
                     </CardDescription>
                 </CardHeader>
-                <CardContent className={cn(state === 'collapsed' ? "p-0" : "p-4 pt-0")}>
+                <CardContent className={cn(state === 'collapsed' ? "p-0" : "p-3 pt-0")}>
                      <Button size={state === 'collapsed' ? 'icon' : 'sm'} className="w-full">
                         {state === 'collapsed' ? <Rocket/> : "Upgrade"}
                      </Button>

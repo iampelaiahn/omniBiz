@@ -37,8 +37,8 @@ export function DashboardSidebar() {
   };
   
   const createLink = (path: string) => {
-    const params = new URLSearchParams(searchParams);
-    return `${path}?${params.toString()}`;
+    const params = searchParams.toString();
+    return `${path}?${params}`;
   }
   
   const businesses = businessTypes.filter(b => selectedBusinesses.includes(b.id));

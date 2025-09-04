@@ -84,6 +84,15 @@ const kpiData = [
   },
 ];
 
+const profitData = [
+    { name: 'Jan', profit: 1500 },
+    { name: 'Feb', profit: 1200 },
+    { name: 'Mar', profit: 2200 },
+    { name: 'Apr', profit: 2000 },
+    { name: 'May', profit: 2800 },
+    { name: 'Jun', profit: 2500 },
+];
+
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
@@ -101,30 +110,59 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {kpiData.map((kpi, index) => (
-          <Card key={index}>
-            <CardContent className="p-6">
-              <div className="flex items-start justify-between">
-                <div className="flex flex-col space-y-1">
-                   <p className="text-xs text-muted-foreground uppercase tracking-wider">{kpi.title}</p>
-                   <p className="text-3xl font-bold">{kpi.value}</p>
-                </div>
-                <div className="p-2 bg-primary/10 rounded-lg">
-                    <kpi.icon className="w-5 h-5 text-primary" />
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-sm mt-4">
-                  <span className={cn("flex items-center gap-1", kpi.changeType === 'increase' ? 'text-green-600' : 'text-red-600')}>
-                      {kpi.changeType === 'increase' ? <TrendingUp className="w-4 h-4"/> : <TrendingDown className="w-4 h-4"/>}
-                      {kpi.change}
-                  </span>
-                  <span className="text-muted-foreground text-xs">from last month</span>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+       <Card>
+          <CardHeader>
+            <CardTitle>Total Profit</CardTitle>
+            <CardDescription>A summary of your profit over the last 6 months.</CardDescription>
+          </CardHeader>
+          <CardContent className="pl-2">
+             <ResponsiveContainer width="100%" height={200}>
+                <BarChart data={profitData}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`}/>
+                    <Tooltip
+                        cursor={{ fill: 'hsl(var(--muted))' }}
+                        content={({ active, payload }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="bg-background p-2 border rounded-lg shadow-lg">
+                                <p className="text-sm font-bold">{`$${payload[0].value?.toLocaleString()}`}</p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                    />
+                    <Bar dataKey="profit" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                </BarChart>
+            </ResponsiveContainer>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 p-6 pb-0">
+              {kpiData.map((kpi, index) => (
+                <Card key={index} className="shadow-none border-none">
+                  <CardContent className="p-0">
+                    <div className="flex items-start justify-between">
+                      <div className="flex flex-col space-y-1">
+                         <p className="text-xs text-muted-foreground uppercase tracking-wider">{kpi.title}</p>
+                         <p className="text-3xl font-bold">{kpi.value}</p>
+                      </div>
+                      <div className="p-2 bg-primary/10 rounded-lg">
+                          <kpi.icon className="w-5 h-5 text-primary" />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm mt-4">
+                        <span className={cn("flex items-center gap-1", kpi.changeType === 'increase' ? 'text-green-600' : 'text-red-600')}>
+                            {kpi.changeType === 'increase' ? <TrendingUp className="w-4 h-4"/> : <TrendingDown className="w-4 h-4"/>}
+                            {kpi.change}
+                        </span>
+                        <span className="text-muted-foreground text-xs">from last month</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-7 gap-6">
         <Card className="lg:col-span-4">

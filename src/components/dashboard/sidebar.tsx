@@ -19,11 +19,11 @@ import Image from 'next/image';
 import { Button } from '../ui/button';
 import { businessTypes } from '@/lib/business-types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar, SidebarFooter, SidebarSeparator } from '../ui/sidebar';
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar, SidebarFooter, SidebarSeparator, SidebarTrigger } from '../ui/sidebar';
 
 
 const Logo = () => (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 flex-1">
       <Library className="h-6 w-6 text-primary" />
       <span className="text-xl font-bold">OmniBiz</span>
     </div>
@@ -54,6 +54,7 @@ export function DashboardSidebar() {
         <SidebarHeader>
              <div className="flex items-center justify-between">
                 <Logo />
+                <SidebarTrigger className="hidden md:flex" />
              </div>
         </SidebarHeader>
         <SidebarContent>

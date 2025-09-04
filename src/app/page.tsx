@@ -66,15 +66,31 @@ export default function LandingPage() {
             
             <section className="w-full pb-16 md:pb-24 lg:pb-32 pt-16">
               <div className="container px-4 md:px-6">
-                <div className="relative rounded-xl shadow-2xl overflow-hidden">
-                    <Image
-                        src="https://picsum.photos/1200/675"
-                        width="1200"
-                        height="675"
-                        alt="Dashboard Preview"
-                        data-ai-hint="dashboard user interface"
-                        className="w-full"
-                    />
+                <div className="relative group h-[675px] flex items-center justify-center">
+                  <Image
+                      src="https://picsum.photos/1200/675?grayscale&blur=1"
+                      width="1200"
+                      height="675"
+                      alt="Dashboard Preview 2"
+                      data-ai-hint="dashboard user interface"
+                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0"
+                  />
+                   <Image
+                      src="https://picsum.photos/1200/675?grayscale"
+                      width="1200"
+                      height="675"
+                      alt="Dashboard Preview 3"
+                      data-ai-hint="analytics chart"
+                      className="w-full max-w-5xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0"
+                  />
+                  <Image
+                      src="https://picsum.photos/1200/675"
+                      width="1200"
+                      height="675"
+                      alt="Dashboard Preview"
+                      data-ai-hint="dashboard user interface"
+                      className="w-full max-w-5xl rounded-xl shadow-2xl relative z-10 transition-all duration-300 group-hover:scale-105"
+                  />
                 </div>
               </div>
             </section>
@@ -232,5 +248,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
-    

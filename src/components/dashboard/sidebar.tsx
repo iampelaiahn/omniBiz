@@ -45,7 +45,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
   const renderNavLinks = () => (
     <>
       <SidebarMenuItem>
-        <Link href={createLink('/dashboard')} passHref>
+        <Link href={createLink('/dashboard')} passHref legacyBehavior>
           <SidebarMenuButton asChild isActive={isActive('/dashboard')} tooltip="Dashboard">
             <a>
               <Home />
@@ -60,7 +60,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
             <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground group-data-[collapsed=true]:hidden">BUSINESSES</h3>
             {businessLinks.map((business) => (
               <SidebarMenuItem key={business.id}>
-                <Link href={createLink(`/dashboard/${business.id}`)} passHref>
+                <Link href={createLink(`/dashboard/${business.id}`)} passHref legacyBehavior>
                     <SidebarMenuButton asChild isActive={isActive(`/dashboard/${business.id}`)} tooltip={business.name}>
                         <a>
                             <business.icon />
@@ -75,7 +75,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
 
       <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground group-data-[collapsed=true]:hidden">GROWTH & TOOLS</h3>
       <SidebarMenuItem>
-        <Link href={createLink('/dashboard/marketplace')} passHref>
+        <Link href={createLink('/dashboard/marketplace')} passHref legacyBehavior>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/marketplace')} tooltip="Marketplace">
             <a>
               <ShoppingBag />
@@ -85,7 +85,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
         </Link>
       </SidebarMenuItem>
       <SidebarMenuItem>
-        <Link href={createLink('/dashboard/vendor-app')} passHref>
+        <Link href={createLink('/dashboard/vendor-app')} passHref legacyBehavior>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/vendor-app')} tooltip="Vendor App">
             <a>
               <TabletSmartphone />
@@ -95,7 +95,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
         </Link>
       </SidebarMenuItem>
        <SidebarMenuItem>
-        <Link href={createLink('/dashboard/social-commerce')} passHref>
+        <Link href={createLink('/dashboard/social-commerce')} passHref legacyBehavior>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/social-commerce')} tooltip="Social Commerce">
             <a>
               <Share2 />
@@ -105,7 +105,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
         </Link>
       </SidebarMenuItem>
       <SidebarMenuItem>
-        <Link href={createLink('/dashboard/ai-insights')} passHref>
+        <Link href={createLink('/dashboard/ai-insights')} passHref legacyBehavior>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/ai-insights')} tooltip="AI Insights">
             <a>
               <BrainCircuit />

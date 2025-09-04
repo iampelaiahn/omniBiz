@@ -117,12 +117,12 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="pl-2">
              <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={profitData}>
+                <LineChart data={profitData}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
                     <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`}/>
                     <Tooltip
-                        cursor={{ fill: 'hsl(var(--muted))' }}
+                        cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: "3 3" }}
                         content={({ active, payload }) => {
                           if (active && payload && payload.length) {
                             return (
@@ -134,8 +134,8 @@ export default function DashboardPage() {
                           return null;
                         }}
                     />
-                    <Bar dataKey="profit" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                </BarChart>
+                    <Line type="monotone" dataKey="profit" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 8, fill: 'hsl(var(--primary))' }} />
+                </LineChart>
             </ResponsiveContainer>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 p-6 pb-0">
               {kpiData.map((kpi, index) => (

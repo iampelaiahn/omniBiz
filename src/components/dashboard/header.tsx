@@ -1,34 +1,18 @@
 
-
 'use client';
 
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Search, Bell, LogOut, Settings, Library, LifeBuoy, User } from "lucide-react";
+import { Search, Bell, LogOut, Settings, LifeBuoy, User } from "lucide-react";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 
-
-
-function OmniBizLogo({ inSheet = false }: { inSheet?: boolean }) {
-  return (
-    <Link href="/dashboard" className="flex items-center gap-2">
-      <div className="bg-primary text-primary-foreground p-2 rounded-lg">
-        <Library className="h-6 w-6" />
-      </div>
-      {!inSheet && <h1 className="text-xl font-bold">OmniBiz</h1>}
-    </Link>
-  );
-}
-
 export function DashboardHeader() {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6">
-      <div className="flex items-center gap-4">
-        <OmniBizLogo />
-        <div className="w-full max-w-md">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background px-4 md:px-6">
+       <div className="w-full max-w-md">
             <form>
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -40,7 +24,6 @@ export function DashboardHeader() {
                 </div>
             </form>
         </div>
-      </div>
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />

@@ -72,11 +72,15 @@ export function DashboardSidebar() {
                             ? createLink('/dashboard/retail-store')
                             : business.id === 'freight_logistics'
                             ? createLink('/dashboard/freight-logistics')
+                            : business.id === 'beverage_shop'
+                            ? createLink('/dashboard/beverage-shop')
                             : createLink(`/dashboard/${business.id}`);
                         const active = business.id === 'retail_store'
                             ? isActive('/dashboard/retail-store')
                              : business.id === 'freight_logistics'
                             ? isActive('/dashboard/freight-logistics')
+                            : business.id === 'beverage_shop'
+                            ? isActive('/dashboard/beverage-shop')
                             : isActive(`/dashboard/${business.id}`);
 
                         return (
@@ -163,3 +167,4 @@ export function DashboardSidebar() {
     </Sidebar>
   );
 }
+

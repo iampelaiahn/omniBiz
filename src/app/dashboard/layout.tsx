@@ -1,6 +1,6 @@
 
 'use client';
-import React, a_s Suspense } from 'react';
+import React, { Suspense } from 'react';
 import { DashboardHeader } from '@/components/dashboard/header';
 import { DashboardSidebar } from '@/components/dashboard/sidebar';
 import { SidebarProvider } from "@/components/ui/sidebar";

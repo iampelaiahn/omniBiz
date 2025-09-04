@@ -68,20 +68,30 @@ export function DashboardSidebar() {
                     {businesses.length > 0 && <SidebarGroupLabel>Businesses</SidebarGroupLabel>}
                     {businesses.map(business => {
                         const BusinessIcon = business.icon;
-                        const href = business.id === 'retail_store' 
-                            ? createLink('/dashboard/retail-store')
-                            : business.id === 'freight_logistics'
-                            ? createLink('/dashboard/freight-logistics')
-                            : business.id === 'beverage_shop'
-                            ? createLink('/dashboard/beverage-shop')
-                            : createLink(`/dashboard/${business.id}`);
-                        const active = business.id === 'retail_store'
-                            ? isActive('/dashboard/retail-store')
-                             : business.id === 'freight_logistics'
-                            ? isActive('/dashboard/freight-logistics')
-                            : business.id === 'beverage_shop'
-                            ? isActive('/dashboard/beverage-shop')
-                            : isActive(`/dashboard/${business.id}`);
+                        let href;
+                        let active;
+
+                        switch (business.id) {
+                            case 'retail_store':
+                                href = createLink('/dashboard/retail-store');
+                                active = isActive('/dashboard/retail-store');
+                                break;
+                            case 'freight_logistics':
+                                href = createLink('/dashboard/freight-logistics');
+                                active = isActive('/dashboard/freight-logistics');
+                                break;
+                            case 'beverage_shop':
+                                href = createLink('/dashboard/beverage-shop');
+                                active = isActive('/dashboard/beverage-shop');
+                                break;
+                             case 'food_outlet':
+                                href = createLink('/dashboard/food-outlet');
+                                active = isActive('/dashboard/food-outlet');
+                                break;
+                            default:
+                                href = createLink(`/dashboard/${business.id}`);
+                                active = isActive(`/dashboard/${business.id}`);
+                        }
 
                         return (
                             <SidebarMenuItem key={business.id}>

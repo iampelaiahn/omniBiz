@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -42,10 +43,6 @@ export function DashboardHeader() {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:px-6">
       <div className="flex items-center gap-4">
-        <div className="hidden lg:block">
-            <OmniBizLogo />
-        </div>
-        
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon" className="lg:hidden">
@@ -63,7 +60,7 @@ export function DashboardHeader() {
           </SheetContent>
         </Sheet>
 
-        <div className="hidden md:block w-full max-w-md">
+        <div className="w-full max-w-md">
             <form>
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -130,5 +127,3 @@ export function DashboardHeader() {
     </header>
   );
 }
-
-

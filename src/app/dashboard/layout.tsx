@@ -1,23 +1,23 @@
+
 'use client';
-import React, { Suspense } from 'react';
+import React, a_s Suspense } from 'react';
 import { DashboardHeader } from '@/components/dashboard/header';
 import { DashboardSidebar } from '@/components/dashboard/sidebar';
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 function DashboardLayoutContent({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <div className="hidden border-r bg-muted/40 md:block">
-        <div className="flex h-full max-h-screen flex-col gap-2">
-            <DashboardSidebar />
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <DashboardSidebar />
+        <div className="flex flex-col flex-1">
+          <DashboardHeader />
+          <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+              {children}
+          </main>
         </div>
       </div>
-      <div className="flex flex-col">
-        <DashboardHeader />
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-            {children}
-        </main>
-      </div>
-    </div>
+    </SidebarProvider>
   );
 }
 

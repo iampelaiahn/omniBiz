@@ -1,3 +1,4 @@
+
 'use client';
 import { useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import {
   CardContent,
 } from '@/components/ui/card'
 import { Button } from '../ui/button';
+import { Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarTrigger } from '../ui/sidebar';
 
 interface DashboardSidebarProps {
     isSheet?: boolean;
@@ -43,37 +45,37 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
     <>
       <Link href={createLink('/dashboard')} className={cn(navClass, isActive('/dashboard') && activeNavClass)}>
         <Home className="h-4 w-4" />
-        Dashboard
+        <span className="group-data-[collapsed=true]:hidden">Dashboard</span>
       </Link>
       {businessLinks.length > 0 && (
         <>
-            <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground">BUSINESSES</h3>
+            <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground group-data-[collapsed=true]:hidden">BUSINESSES</h3>
             {businessLinks.map((business) => (
                 <Link key={business.id} href={createLink(`/dashboard/${business.id}`)} className={cn(navClass, isActive(`/dashboard/${business.id}`) && activeNavClass)}>
                     <business.icon className="h-4 w-4" />
-                    {business.name}
+                    <span className="group-data-[collapsed=true]:hidden">{business.name}</span>
                 </Link>
             ))}
         </>
       )}
 
-      <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground">GROWTH & TOOLS</h3>
+      <h3 className="px-3 pt-4 text-xs font-semibold text-muted-foreground group-data-[collapsed=true]:hidden">GROWTH & TOOLS</h3>
       <Link href={createLink('/dashboard/marketplace')} className={cn(navClass, isActive('/dashboard/marketplace') && activeNavClass)}>
         <ShoppingBag className="h-4 w-4" />
-        Marketplace
+        <span className="group-data-[collapsed=true]:hidden">Marketplace</span>
       </Link>
       <Link href={createLink('/dashboard/vendor-app')} className={cn(navClass, isActive('/dashboard/vendor-app') && activeNavClass)}>
         <TabletSmartphone className="h-4 w-4" />
-        Vendor App
+        <span className="group-data-[collapsed=true]:hidden">Vendor App</span>
       </Link>
        <Link href={createLink('/dashboard/social-commerce')} className={cn(navClass, isActive('/dashboard/social-commerce') && activeNavClass)}>
         <Share2 className="h-4 w-4" />
-        Social Commerce
+        <span className="group-data-[collapsed=true]:hidden">Social Commerce</span>
       </Link>
       <Link href={createLink('/dashboard/ai-insights')} className={cn(navClass, isActive('/dashboard/ai-insights') && activeNavClass)}>
         <BrainCircuit className="h-4 w-4" />
-        AI Insights
-        <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span className="group-data-[collapsed=true]:hidden">AI Insights</span>
+        <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground group-data-[collapsed=true]:hidden">
             Pro
         </Badge>
       </Link>
@@ -89,21 +91,22 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
   }
 
   return (
-    <>
-        <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+    <Sidebar className="hidden md:block border-r bg-muted/40">
+        <SidebarHeader className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
               <div className="bg-primary text-primary-foreground p-2 rounded-lg">
                 <Library className="h-6 w-6" />
               </div>
-              <span className="">OmniBiz</span>
+              <span className="group-data-[collapsed=true]:hidden">OmniBiz</span>
             </Link>
-        </div>
-        <div className="flex-1">
+            <SidebarTrigger className="ml-auto" />
+        </SidebarHeader>
+        <SidebarContent>
           <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
             {renderNavLinks()}
           </nav>
-        </div>
-         <div className="mt-auto p-4">
+        </SidebarContent>
+         <SidebarFooter className="group-data-[collapsed=true]:hidden">
           <Card x-chunk="dashboard-02-chunk-0">
             <CardHeader className="p-2 pt-0 md:p-4">
               <CardTitle>Upgrade to Pro</CardTitle>
@@ -118,7 +121,7 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
               </Button>
             </CardContent>
           </Card>
-        </div>
-    </>
+        </SidebarFooter>
+    </Sidebar>
   );
 }

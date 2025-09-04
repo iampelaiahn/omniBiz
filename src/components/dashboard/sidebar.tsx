@@ -67,8 +67,8 @@ export function DashboardSidebar() {
                     </Link>
                 </SidebarMenuItem>
                 
-                <SidebarGroup>
-                    <SidebarGroupLabel>Businesses</SidebarGroupLabel>
+                <SidebarGroup className="pt-2 pb-0">
+                    {businesses.length > 0 && <SidebarGroupLabel>Businesses</SidebarGroupLabel>}
                     {businesses.map(business => {
                         const BusinessIcon = business.icon;
                         return (
@@ -84,7 +84,7 @@ export function DashboardSidebar() {
                     })}
                 </SidebarGroup>
 
-                 <SidebarGroup>
+                 <SidebarGroup className="py-0">
                     <SidebarGroupLabel>Growth &amp; Tools</SidebarGroupLabel>
                     <SidebarMenuItem>
                         <Link href={createLink('/dashboard/marketplace')}>

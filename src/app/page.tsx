@@ -39,7 +39,7 @@ export default function LandingPage() {
             </Button>
           </header>
           <main className="flex-1">
-            <section className="w-full py-16 md:py-24 lg:py-32">
+            <section className="w-full py-8 md:py-16 lg:py-24">
               <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center space-y-4 text-center">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">

@@ -15,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { DashboardSidebar } from './sidebar';
+import { Input } from "@/components/ui/input";
 
 
 function OmniBizLogo({ inSheet = false }: { inSheet?: boolean }) {
@@ -129,4 +130,5 @@ export function DashboardHeader() {
     </header>
   );
 }
+
 

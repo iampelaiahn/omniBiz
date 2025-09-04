@@ -88,6 +88,10 @@ export function DashboardSidebar() {
                                 href = createLink('/dashboard/food-outlet');
                                 active = isActive('/dashboard/food-outlet');
                                 break;
+                             case 'livestock_management':
+                                href = createLink('/dashboard/livestock-management');
+                                active = isActive('/dashboard/livestock-management');
+                                break;
                             default:
                                 href = createLink(`/dashboard/${business.id}`);
                                 active = isActive(`/dashboard/${business.id}`);
@@ -177,4 +181,3 @@ export function DashboardSidebar() {
     </Sidebar>
   );
 }
-

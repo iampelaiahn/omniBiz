@@ -70,9 +70,13 @@ export function DashboardSidebar() {
                         const BusinessIcon = business.icon;
                         const href = business.id === 'retail_store' 
                             ? createLink('/dashboard/retail-store')
+                            : business.id === 'freight_logistics'
+                            ? createLink('/dashboard/freight-logistics')
                             : createLink(`/dashboard/${business.id}`);
                         const active = business.id === 'retail_store'
                             ? isActive('/dashboard/retail-store')
+                             : business.id === 'freight_logistics'
+                            ? isActive('/dashboard/freight-logistics')
                             : isActive(`/dashboard/${business.id}`);
 
                         return (

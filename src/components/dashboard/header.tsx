@@ -3,14 +3,29 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { LogOut, Settings } from "lucide-react";
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
+import { LogOut, Settings, PanelLeft } from "lucide-react";
 import Image from "next/image";
+
+function MobileSidebarTrigger() {
+    const { toggleSidebar } = useSidebar();
+    return (
+        <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={toggleSidebar}
+        >
+            <PanelLeft />
+            <span className="sr-only">Toggle Sidebar</span>
+        </Button>
+    )
+}
 
 export function DashboardHeader() {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-4 md:justify-end md:px-6">
-      <SidebarTrigger className="md:hidden" />
+      <MobileSidebarTrigger />
       <div className="flex items-center gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -53,3 +68,5 @@ export function DashboardHeader() {
     </header>
   );
 }
+
+    

@@ -1,13 +1,13 @@
 'use client';
 import { useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Sidebar, SidebarHeader, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel } from '@/components/ui/sidebar';
+import { Sidebar, SidebarHeader, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel, SidebarFooter } from '@/components/ui/sidebar';
 import { businessTypes } from '@/lib/business-types';
 import { Home, ShoppingBag, BrainCircuit, Settings, TabletSmartphone, Library, Share2 } from 'lucide-react';
 
 function OmniBizLogo() {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 group-data-[state=collapsed]/sidebar-wrapper:hidden">
       <div className="bg-primary text-primary-foreground p-2 rounded-lg">
         <Library className="h-6 w-6" />
       </div>
@@ -40,13 +40,12 @@ export function DashboardSidebar() {
       <SidebarHeader>
         <div className="flex items-center justify-between">
             <OmniBizLogo />
-            <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={pathname === '/dashboard'}>
+            <SidebarMenuButton asChild isActive={pathname === '/dashboard'} tooltip={{children: "Dashboard"}}>
               <Link href={createLink('/dashboard')}>
                 <Home /><span>Dashboard</span>
               </Link>
@@ -60,7 +59,7 @@ export function DashboardSidebar() {
             <SidebarMenu>
               {businessLinks.map((business) => (
                 <SidebarMenuItem key={business.id}>
-                  <SidebarMenuButton asChild isActive={isActive(`/dashboard/${business.id}`)}>
+                  <SidebarMenuButton asChild isActive={isActive(`/dashboard/${business.id}`)} tooltip={{children: business.name}}>
                     <Link href={createLink(`/dashboard/${business.id}`)}>
                       <business.icon /><span>{business.name}</span>
                     </Link>
@@ -75,28 +74,28 @@ export function DashboardSidebar() {
           <SidebarGroupLabel>Growth & Tools</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/marketplace')}>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/marketplace')} tooltip={{children: "Marketplace"}}>
                     <Link href={createLink('/dashboard/marketplace')}>
                         <ShoppingBag /><span>Marketplace</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/vendor-app')}>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/vendor-app')} tooltip={{children: "Vendor App"}}>
                     <Link href={createLink('/dashboard/vendor-app')}>
                         <TabletSmartphone /><span>Vendor App</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/social-commerce')}>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/social-commerce')} tooltip={{children: "Social Commerce"}}>
                     <Link href={createLink('/dashboard/social-commerce')}>
                         <Share2 /><span>Social Commerce</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/ai-insights')}>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/ai-insights')} tooltip={{children: "AI Insights"}}>
                     <Link href={createLink('/dashboard/ai-insights')}>
                         <BrainCircuit /><span>AI Insights</span>
                     </Link>
@@ -106,17 +105,22 @@ export function DashboardSidebar() {
         </SidebarGroup>
       </SidebarContent>
       
-      <div data-sidebar="footer" className="mt-auto flex flex-col gap-2 p-2">
+      <SidebarFooter className="mt-auto flex flex-col gap-2 p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={isActive('/dashboard/settings')}>
+            <SidebarMenuButton asChild isActive={isActive('/dashboard/settings')} tooltip={{children: "Settings"}}>
               <Link href={createLink('/dashboard/settings')}>
                 <Settings /><span>Settings</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-      </div>
+        <div className="flex items-center justify-center p-2">
+            <SidebarTrigger />
+        </div>
+      </SidebarFooter>
     </Sidebar>
   );
 }
+
+    

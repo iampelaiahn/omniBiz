@@ -61,7 +61,7 @@ export function DashboardSidebar() {
             <SidebarMenu>
                 <SidebarMenuItem>
                     <Link href={createLink('/dashboard')}>
-                        <SidebarMenuButton isActive={isActive('/dashboard')} tooltip={{children: "Dashboard"}} className="ml-[5px]">
+                        <SidebarMenuButton isActive={isActive('/dashboard')} tooltip={{children: "Dashboard"}} className="ml-[7px]">
                             <Home />
                             <span>Dashboard</span>
                         </SidebarMenuButton>

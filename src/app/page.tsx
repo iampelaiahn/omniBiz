@@ -136,6 +136,9 @@ export default function LandingPage() {
                   </div>
                    <div className="w-full max-w-2xl mx-auto">
                       <Carousel
+                        opts={{
+                            loop: true,
+                        }}
                         plugins={[plugin.current]}
                         className="w-full"
                         onMouseEnter={plugin.current.stop}

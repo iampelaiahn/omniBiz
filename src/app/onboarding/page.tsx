@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -9,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { businessTypes } from "@/lib/business-types";
 import { cn } from "@/lib/utils";
 
-export default function OnboardingPage() {
+export default function OnboardingBusinessSelectionPage() {
   const router = useRouter();
   const [selectedBusinesses, setSelectedBusinesses] = useState<string[]>([]);
 
@@ -42,7 +41,7 @@ export default function OnboardingPage() {
           <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit mb-4">
             <Library className="w-8 h-8" />
           </div>
-          <CardTitle className="text-2xl md:text-3xl font-bold font-headline">Welcome to OmniBiz Manager</CardTitle>
+          <CardTitle className="text-2xl md:text-3xl font-bold font-headline">Setup Your Businesses</CardTitle>
           <CardDescription className="text-md md:text-lg text-muted-foreground pt-2">
             Select the business types you operate. You can choose up to 5.
           </CardDescription>
@@ -82,7 +81,7 @@ export default function OnboardingPage() {
               onClick={handleContinue}
               disabled={selectedBusinesses.length === 0 || selectedBusinesses.length > 5}
             >
-              Get Started ({selectedBusinesses.length}/5)
+              Continue ({selectedBusinesses.length}/5)
             </Button>
             {selectedBusinesses.length > 5 && (
                 <p className="text-sm text-destructive">You can select a maximum of 5 business types.</p>

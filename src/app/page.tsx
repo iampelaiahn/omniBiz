@@ -14,6 +14,7 @@ import {
 import Autoplay from "embla-carousel-autoplay"
 import React from 'react';
 import { cn } from '@/lib/utils';
+import SignUpModal from '@/components/auth/sign-up-modal';
 
 const Logo = () => (
   <div className="flex items-center gap-2">
@@ -28,6 +29,7 @@ export default function LandingPage() {
     )
     const [api, setApi] = React.useState<CarouselApi>()
     const [current, setCurrent] = React.useState(0)
+    const [isSignUpOpen, setIsSignUpOpen] = React.useState(false);
 
     React.useEffect(() => {
         if (!api) {
@@ -63,6 +65,8 @@ export default function LandingPage() {
     ]
 
   return (
+    <>
+    <SignUpModal open={isSignUpOpen} onOpenChange={setIsSignUpOpen} />
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm sticky top-0 z-50">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
@@ -82,8 +86,8 @@ export default function LandingPage() {
             Pricing
           </Link>
         </nav>
-        <Button asChild className="ml-auto lg:ml-4 rounded-full" variant="secondary">
-          <Link href="/onboarding">Get Started</Link>
+        <Button onClick={() => setIsSignUpOpen(true)} className="ml-auto lg:ml-4 rounded-full" variant="secondary">
+          Get Started
         </Button>
       </header>
       <main className="flex-1">
@@ -97,10 +101,8 @@ export default function LandingPage() {
                 OmniBiz provides an all-in-one Point of Sale (POS) and management system to centralize your operations, from sales and inventory to customer data and analytics.
               </p>
               <div className="flex flex-col gap-4 min-[400px]:flex-row pt-4">
-                <Button asChild size="lg" className="rounded-full">
-                  <Link href="/onboarding">
+                <Button onClick={() => setIsSignUpOpen(true)} size="lg" className="rounded-full">
                     Register with us
-                  </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="rounded-full">
                   <Link href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
@@ -223,9 +225,7 @@ export default function LandingPage() {
                     A complete platform for modern entrepreneurs to manage every aspect of their diverse business portfolio.
                 </p>
                 <div className="mt-8">
-                  <Button size="lg" asChild className="rounded-full">
-                    <Link href="/onboarding">Get Started</Link>
-                  </Button>
+                  <Button size="lg" onClick={() => setIsSignUpOpen(true)} className="rounded-full">Get Started</Button>
                 </div>
             </div>
         </section>
@@ -313,5 +313,6 @@ export default function LandingPage() {
         </section>
       </main>
     </div>
+    </>
   );
 }

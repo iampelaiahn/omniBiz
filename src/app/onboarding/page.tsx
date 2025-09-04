@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -30,7 +31,7 @@ export default function OnboardingBusinessSelectionPage() {
       const query = new URLSearchParams({
         businesses: selectedBusinesses.join(","),
       });
-      router.push(`/dashboard?${query.toString()}`);
+      router.push(`/onboarding/details?${query.toString()}`);
     }
   };
 

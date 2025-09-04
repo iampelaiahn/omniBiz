@@ -99,7 +99,7 @@ export default function LandingPage() {
               <div className="flex flex-col gap-4 min-[400px]:flex-row pt-4">
                 <Button asChild size="lg" className="rounded-full">
                   <Link href="/onboarding">
-                    Book a Demo
+                    Register with us
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="rounded-full">

@@ -22,7 +22,7 @@ const Logo = () => (
 
 export default function LandingPage() {
     const plugin = React.useRef(
-        Autoplay({ delay: 2000, stopOnInteraction: true })
+        Autoplay({ delay: 4000, stopOnInteraction: true })
     )
 
   return (
@@ -52,7 +52,7 @@ export default function LandingPage() {
             </Button>
           </header>
           <main className="flex-1">
-            <section className="w-full pt-16">
+            <section className="w-full pt-8">
               <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center text-center">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">

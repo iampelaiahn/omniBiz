@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -11,11 +12,8 @@ import { Input } from "@/components/ui/input";
 
 export function DashboardHeader() {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background px-4 md:px-6">
-        <div className="flex items-center gap-2">
-       </div>
-      <div className="flex flex-1 items-center justify-end gap-4">
-         <div className="w-full max-w-md">
+    <header className="flex h-16 shrink-0 items-center justify-end border-b bg-background px-4 md:px-6 gap-4">
+        <div className="w-full max-w-md">
             <form>
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -76,7 +74,6 @@ export function DashboardHeader() {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
     </header>
   );
 }

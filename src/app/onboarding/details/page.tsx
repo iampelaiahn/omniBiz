@@ -57,7 +57,10 @@ export default function OnboardingDetailsPage() {
     });
 
     const businesses = searchParams.get('businesses');
-    const query = new URLSearchParams({ businesses: businesses || '' });
+    const query = new URLSearchParams({ 
+      businesses: businesses || '',
+      companyName: values.companyName 
+    });
     router.push(`/dashboard?${query.toString()}`);
   };
 

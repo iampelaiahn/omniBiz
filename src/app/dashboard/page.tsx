@@ -28,6 +28,7 @@ import {
 } from 'recharts';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { useSearchParams } from 'next/navigation';
 
 
 const salesData = [
@@ -91,10 +92,16 @@ const profitData = [
 ];
 
 export default function DashboardPage() {
+    const searchParams = useSearchParams();
+    const companyName = searchParams.get('companyName');
+
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Unified Dashboard</h1>
+      <div className="flex justify-between items-start">
+        <div>
+            <h1 className="text-3xl font-bold">{companyName || 'Your Company'}</h1>
+            <p className="text-muted-foreground">Unified Dashboard</p>
+        </div>
          <div className="flex items-center gap-4">
             <Button>
                 <Download className="mr-2 h-4 w-4" />

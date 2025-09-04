@@ -1,16 +1,11 @@
 
-import { Truck, Package, Clock, PlusCircle } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer } from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-
-const kpis = [
-  { title: 'Total Shipments', value: '1,234', icon: Package },
-  { title: 'On-Time Deliveries', value: '98.2%', icon: Clock },
-  { title: 'Avg. Delivery Time', value: '2.5 days', icon: Clock },
-  { title: 'Active Vehicles', value: '58', icon: Truck },
-];
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Progress } from "@/components/ui/progress"
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -19,6 +14,56 @@ const shipments = [
   { id: 'SHP-004', origin: 'Denver, CO', destination: 'Boston, MA', status: 'Delivered', date: '2024-10-24' },
   { id: 'SHP-005', origin: 'San Francisco, CA', destination: 'Phoenix, AZ', status: 'In Transit', date: '2024-10-26' },
 ];
+
+const advancedTools = [
+    {
+        title: "AI-Powered Route Optimization",
+        description: "Calculates the most efficient routes by analyzing traffic, weather, and delivery windows in real-time.",
+        icon: Bot
+    },
+    {
+        title: "Real-Time Shipment & IoT Tracking",
+        description: "Monitor location, temperature, and humidity with integrated IoT sensors for sensitive goods.",
+        icon: Thermometer
+    },
+     {
+        title: "Automated Document Management",
+        description: "Generate and manage bills of lading, customs forms, and invoices automatically to reduce errors.",
+        icon: FileText
+    },
+    {
+        title: "Predictive Analytics & Risk Management",
+        description: "Forecast potential delays and disruptions, allowing for proactive issue resolution.",
+        icon: ShieldCheck
+    }
+]
+
+const kpis = [
+    {
+        title: "On-Time Delivery Rate",
+        value: "98.2%",
+        description: "A key indicator of reliability and customer satisfaction.",
+        progress: 98.2
+    },
+    {
+        title: "Freight Cost per Mile",
+        value: "$1.75",
+        description: "The fundamental metric for measuring transportation costs.",
+        progress: null
+    },
+     {
+        title: "Capacity Utilization",
+        value: "85%",
+        description: "Measures how efficiently you are using your available vehicle space.",
+        progress: 85
+    },
+     {
+        title: "Perfect Order Rate",
+        value: "96.5%",
+        description: "Orders delivered on-time, in-full, without damage, and with correct documentation.",
+        progress: 96.5
+    }
+]
 
 export default function FreightLogisticsPage() {
     return (
@@ -31,7 +76,7 @@ export default function FreightLogisticsPage() {
                     <div>
                         <h1 className="text-3xl font-bold font-headline">Freight & Logistics</h1>
                         <p className="text-muted-foreground">
-                            Manage your shipments, vehicles, and drivers.
+                            Manage shipments, vehicles, and drivers with advanced tools and KPIs.
                         </p>
                     </div>
                 </div>
@@ -41,19 +86,52 @@ export default function FreightLogisticsPage() {
                 </Button>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                {kpis.map((kpi, index) => (
-                    <Card key={index}>
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">{kpi.title}</CardTitle>
-                            <kpi.icon className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">{kpi.value}</div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
+            <Tabs defaultValue="kpis">
+                <TabsList className="grid w-full grid-cols-2 max-w-lg">
+                    <TabsTrigger value="kpis">Key Performance Indicators</TabsTrigger>
+                    <TabsTrigger value="tools">Advanced Tools</TabsTrigger>
+                </TabsList>
+                <TabsContent value="kpis">
+                     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mt-4">
+                        {kpis.map((kpi, index) => (
+                            <Card key={index}>
+                                <CardHeader>
+                                    <CardTitle className="text-lg">{kpi.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-3xl font-bold">{kpi.value}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">{kpi.description}</p>
+                                </CardContent>
+                                {kpi.progress !== null && (
+                                    <CardFooter>
+                                        <Progress value={kpi.progress} className="h-2" />
+                                    </CardFooter>
+                                )}
+                            </Card>
+                        ))}
+                    </div>
+                </TabsContent>
+                <TabsContent value="tools">
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mt-4">
+                        {advancedTools.map((tool, index) => (
+                            <Card key={index} className="flex flex-col">
+                                <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
+                                     <CardTitle className="text-base font-semibold">{tool.title}</CardTitle>
+                                     <div className="p-2 bg-primary/10 rounded-lg">
+                                        <tool.icon className="h-5 w-5 text-primary" />
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="flex-grow">
+                                    <p className="text-sm text-muted-foreground">{tool.description}</p>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button variant="outline" size="sm">Learn More</Button>
+                                </CardFooter>
+                            </Card>
+                        ))}
+                    </div>
+                </TabsContent>
+            </Tabs>
 
             <Card>
                 <CardHeader>

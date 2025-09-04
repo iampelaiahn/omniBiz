@@ -3,21 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
-    Search, 
-    Mail, 
-    Bell, 
     LayoutGrid, 
-    FileText, 
-    FilePlus, 
-    BarChart2, 
-    Folder, 
-    Trash2, 
-    PlusCircle, 
-    SlidersHorizontal, 
-    Moon, 
-    Globe, 
+    Settings, 
     HelpCircle,
-    File,
     Library
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -26,23 +14,11 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import Image from 'next/image';
 
 const navTopItems = [
-  { icon: Search, label: 'Search', href: '#' },
-  { icon: Mail, label: 'Inbox', href: '#' },
-  { icon: Bell, label: 'Notifications', href: '#' },
   { icon: LayoutGrid, label: 'Dashboard', href: '/dashboard' },
-  { icon: FileText, label: 'Documents', href: '#' },
-  { icon: FilePlus, label: 'New Document', href: '#' },
-  { icon: File, label: 'Files', href: '#' },
-  { icon: BarChart2, label: 'Analytics', href: '#' },
-  { icon: Folder, label: 'Projects', href: '#' },
-  { icon: Trash2, label: 'Trash', href: '#' },
 ];
 
 const navBottomItems = [
-  { icon: PlusCircle, label: 'Add New', href: '#' },
-  { icon: SlidersHorizontal, label: 'Settings', href: '/dashboard/settings' },
-  { icon: Moon, label: 'Theme', href: '#' },
-  { icon: Globe, label: 'Language', href: '#' },
+  { icon: Settings, label: 'Settings', href: '/dashboard/settings' },
   { icon: HelpCircle, label: 'Support', href: '#' },
 ];
 

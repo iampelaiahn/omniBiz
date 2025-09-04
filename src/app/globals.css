@@ -91,25 +91,43 @@ body {
 @layer utilities {
   .glow-starter {
     box-shadow: 0 0 5px hsl(var(--chart-4)), 0 0 10px hsl(var(--chart-4));
-    transition: box-shadow 0.3s ease-in-out;
-  }
-  .glow-starter:hover {
-    box-shadow: 0 0 20px hsl(var(--chart-4)), 0 0 30px hsl(var(--chart-4));
+    animation: blink 2s infinite;
   }
   
   .glow-pro {
     box-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary));
-    transition: box-shadow 0.3s ease-in-out;
-  }
-  .glow-pro:hover {
-    box-shadow: 0 0 20px hsl(var(--primary)), 0 0 30px hsl(var(--primary));
+    animation: pulse 2s infinite;
   }
 
   .glow-enterprise {
     box-shadow: 0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--accent));
-    transition: box-shadow 0.3s ease-in-out;
+    animation: shimmer 3s infinite;
   }
-  .glow-enterprise:hover {
-    box-shadow: 0 0 20px hsl(var(--accent)), 0 0 30px hsl(var(--accent));
+
+  @keyframes blink {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--chart-4)), 0 0 10px hsl(var(--chart-4));
+    }
+    50% {
+      box-shadow: 0 0 15px hsl(var(--chart-4)), 0 0 25px hsl(var(--chart-4));
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 8px hsl(var(--primary)), 0 0 12px hsl(var(--primary));
+    }
+    50% {
+      box-shadow: 0 0 16px hsl(var(--primary)), 0 0 24px hsl(var(--primary));
+    }
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      box-shadow: 0 0 6px hsl(var(--accent)), 0 0 12px hsl(var(--accent));
+    }
+    50% {
+       box-shadow: 0 0 4px hsl(var(--accent)), 0 0 8px hsl(var(--accent));
+    }
   }
 }

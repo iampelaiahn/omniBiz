@@ -1,0 +1,37 @@
+'use client';
+
+import { useMemo } from 'react';
+import { notFound } from 'next/navigation';
+import { businessTypes } from '@/lib/business-types';
+
+export default function BusinessDetailsPage({ params }: { params: { businessId: string } }) {
+  const business = useMemo(() => businessTypes.find(b => b.id === params.businessId), [params.businessId]);
+
+  if (!business) {
+    notFound();
+  }
+
+  const BusinessIcon = business.icon;
+
+  return (
+    <div>
+        <div className="flex items-center gap-4 mb-6">
+            <div className="p-3 rounded-md bg-primary/10">
+                <BusinessIcon className="w-8 h-8 text-primary" />
+            </div>
+            <div>
+                <h1 className="text-3xl font-bold font-headline">{business.name}</h1>
+                <p className="text-muted-foreground">
+                    Management module for your {business.name.toLowerCase()} business.
+                </p>
+            </div>
+        </div>
+        <div className="border-2 border-dashed rounded-lg p-20 mt-8 flex flex-col items-center justify-center text-center text-muted-foreground">
+            <BusinessIcon className="w-16 h-16 mb-4" />
+            <h2 className="text-xl font-semibold mb-2">{business.name} Module</h2>
+            <p>This space is dedicated to managing your {business.name.toLowerCase()} operations.</p>
+            <p>Advanced features and business-specific KPIs will be available here soon.</p>
+        </div>
+    </div>
+  );
+}

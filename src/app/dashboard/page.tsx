@@ -1,7 +1,7 @@
 
 'use client';
 
-import { ArrowUpRight, DollarSign, Users, CreditCard, Activity, Calendar as CalendarIcon, Download } from 'lucide-react';
+import { ArrowUpRight, DollarSign, Users, CreditCard, Activity, Calendar as CalendarIcon, Download, TrendingUp, TrendingDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
@@ -24,6 +24,7 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 
 const salesData = [
@@ -52,6 +53,37 @@ const recentSales = [
     { name: 'Sofia Davis', email: 'sofia.davis@email.com', amount: '+$39.00', avatar: 'https://picsum.photos/40/40?a=5' },
 ];
 
+const kpiData = [
+  {
+    title: "Total Revenue",
+    value: "$45,231.89",
+    change: "+20.1%",
+    changeType: "increase" as const,
+    icon: DollarSign,
+  },
+  {
+    title: "New Customers",
+    value: "+2,350",
+    change: "+180.1%",
+    changeType: "increase" as const,
+    icon: Users,
+  },
+  {
+    title: "Sales",
+    value: "+12,234",
+    change: "+19%",
+    changeType: "increase" as const,
+    icon: CreditCard,
+  },
+  {
+    title: "Active Now",
+    value: "573",
+    change: "+201",
+    changeType: "increase" as const,
+    icon: Activity,
+  },
+];
+
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
@@ -70,46 +102,28 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">$45,231.89</div>
-            <p className="text-xs text-muted-foreground">+20.1% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">New Customers</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+2350</div>
-            <p className="text-xs text-muted-foreground">+180.1% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Sales</CardTitle>
-            <CreditCard className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+12,234</div>
-            <p className="text-xs text-muted-foreground">+19% from last month</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Now</CardTitle>
-            <Activity className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+573</div>
-            <p className="text-xs text-muted-foreground">+201 since last hour</p>
-          </CardContent>
-        </Card>
+        {kpiData.map((kpi, index) => (
+          <Card key={index}>
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex flex-col space-y-1">
+                   <p className="text-xs text-muted-foreground uppercase tracking-wider">{kpi.title}</p>
+                   <p className="text-3xl font-bold">{kpi.value}</p>
+                </div>
+                <div className="p-2 bg-primary/10 rounded-lg">
+                    <kpi.icon className="w-5 h-5 text-primary" />
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-sm mt-4">
+                  <span className={cn("flex items-center gap-1", kpi.changeType === 'increase' ? 'text-green-600' : 'text-red-600')}>
+                      {kpi.changeType === 'increase' ? <TrendingUp className="w-4 h-4"/> : <TrendingDown className="w-4 h-4"/>}
+                      {kpi.change}
+                  </span>
+                  <span className="text-muted-foreground text-xs">from last month</span>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-7 gap-6">

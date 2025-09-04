@@ -68,10 +68,17 @@ export function DashboardSidebar() {
                     {businesses.length > 0 && <SidebarGroupLabel>Businesses</SidebarGroupLabel>}
                     {businesses.map(business => {
                         const BusinessIcon = business.icon;
+                        const href = business.id === 'retail_store' 
+                            ? createLink('/dashboard/retail-store')
+                            : createLink(`/dashboard/${business.id}`);
+                        const active = business.id === 'retail_store'
+                            ? isActive('/dashboard/retail-store')
+                            : isActive(`/dashboard/${business.id}`);
+
                         return (
                             <SidebarMenuItem key={business.id}>
-                                <Link href={createLink(`/dashboard/${business.id}`)}>
-                                     <SidebarMenuButton isActive={isActive(`/dashboard/${business.id}`)} tooltip={{children: business.name}}>
+                                <Link href={href}>
+                                     <SidebarMenuButton isActive={active} tooltip={{children: business.name}}>
                                         <BusinessIcon />
                                         <span>{business.name}</span>
                                     </SidebarMenuButton>

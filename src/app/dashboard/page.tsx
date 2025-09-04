@@ -3,9 +3,10 @@
 import { useSearchParams } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { businessTypes } from '@/lib/business-types';
-import { BarChart, Users, DollarSign, Activity } from 'lucide-react';
-import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
-import { Bar, CartesianGrid, XAxis, YAxis, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { Users, DollarSign, Activity } from 'lucide-react';
+import { BarChart as BarChartIcon } from 'lucide-react';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { BarChart, Bar, CartesianGrid, XAxis, YAxis, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 const barChartData = [
   { month: 'January', revenue: 18600 },
@@ -73,7 +74,7 @@ export default function DashboardPage() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">Sales</CardTitle>
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
+                        <BarChartIcon className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">+12,234</div>
@@ -104,7 +105,7 @@ export default function DashboardPage() {
                                 <BarChart data={barChartData} margin={{ top: 20, right: 20, bottom: 5, left: 0 }}>
                                     <CartesianGrid vertical={false} />
                                     <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                                    <YAxis tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => `$${value / 1000}k`} />
+                                    <YAxis tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => `$${Number(value) / 1000}k`} />
                                     <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                                     <Bar dataKey="revenue" fill="var(--color-revenue)" radius={8} />
                                 </BarChart>

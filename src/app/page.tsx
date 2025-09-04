@@ -239,17 +239,17 @@ export default function LandingPage() {
                     Guides, tutorials, and articles to help you make the most of OmniBiz.
                  </p>
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
-                  <div className="p-6 rounded-lg border">
+                  <div className="p-6 rounded-lg border transition-transform duration-300 hover:scale-105">
                     <h3 className="text-xl font-bold mb-2">Getting Started Guide</h3>
                     <p className="text-muted-foreground">Learn the basics of setting up your businesses in OmniBiz.</p>
                      <Button variant="link" className="p-0 mt-2">Read More</Button>
                   </div>
-                  <div className="p-6 rounded-lg border">
+                  <div className="p-6 rounded-lg border transition-transform duration-300 hover:scale-105">
                     <h3 className="text-xl font-bold mb-2">Using the AI Insights Tool</h3>
                     <p className="text-muted-foreground">Discover how to leverage AI to grow your business.</p>
                      <Button variant="link" className="p-0 mt-2">Read More</Button>
                   </div>
-                  <div className="p-6 rounded-lg border">
+                  <div className="p-6 rounded-lg border transition-transform duration-300 hover:scale-105">
                     <h3 className="text-xl font-bold mb-2">Social Commerce Integration</h3>
                     <p className="text-muted-foreground">Connect your social media accounts and expand your reach.</p>
                     <Button variant="link" className="p-0 mt-2">Read More</Button>

@@ -3,7 +3,7 @@ import { useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Sidebar, SidebarHeader, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel } from '@/components/ui/sidebar';
 import { businessTypes } from '@/lib/business-types';
-import { Home, ShoppingBag, BrainCircuit, Settings, TabletSmartphone, Library } from 'lucide-react';
+import { Home, ShoppingBag, BrainCircuit, Settings, TabletSmartphone, Library, Share2 } from 'lucide-react';
 
 function OmniBizLogo() {
   return (
@@ -85,6 +85,13 @@ export function DashboardSidebar() {
                 <SidebarMenuButton asChild isActive={isActive('/dashboard/vendor-app')}>
                     <Link href={createLink('/dashboard/vendor-app')}>
                         <TabletSmartphone /><span>Vendor App</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/social-commerce')}>
+                    <Link href={createLink('/dashboard/social-commerce')}>
+                        <Share2 /><span>Social Commerce</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>

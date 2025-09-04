@@ -9,7 +9,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
       <div className="flex h-screen w-full bg-muted/40">
         <div className="flex flex-col items-center h-full py-4">
-            <div className="">
+            <div className="h-full">
                 <DashboardSidebar />
             </div>
         </div>

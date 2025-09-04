@@ -1,4 +1,5 @@
 
+
 'use client';
 import { useSearchParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -46,8 +47,10 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
       <SidebarMenuItem>
         <Link href={createLink('/dashboard')} passHref>
           <SidebarMenuButton asChild isActive={isActive('/dashboard')} tooltip="Dashboard">
+            <a>
               <Home />
               <span>Dashboard</span>
+            </a>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>
@@ -59,8 +62,10 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
               <SidebarMenuItem key={business.id}>
                 <Link href={createLink(`/dashboard/${business.id}`)} passHref>
                     <SidebarMenuButton asChild isActive={isActive(`/dashboard/${business.id}`)} tooltip={business.name}>
-                        <business.icon />
-                        <span>{business.name}</span>
+                        <a>
+                            <business.icon />
+                            <span>{business.name}</span>
+                        </a>
                     </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
@@ -72,35 +77,43 @@ export function DashboardSidebar({ isSheet = false }: DashboardSidebarProps) {
       <SidebarMenuItem>
         <Link href={createLink('/dashboard/marketplace')} passHref>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/marketplace')} tooltip="Marketplace">
+            <a>
               <ShoppingBag />
               <span>Marketplace</span>
+            </a>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>
       <SidebarMenuItem>
         <Link href={createLink('/dashboard/vendor-app')} passHref>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/vendor-app')} tooltip="Vendor App">
+            <a>
               <TabletSmartphone />
               <span>Vendor App</span>
+            </a>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>
        <SidebarMenuItem>
         <Link href={createLink('/dashboard/social-commerce')} passHref>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/social-commerce')} tooltip="Social Commerce">
+            <a>
               <Share2 />
               <span>Social Commerce</span>
+            </a>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>
       <SidebarMenuItem>
         <Link href={createLink('/dashboard/ai-insights')} passHref>
           <SidebarMenuButton asChild isActive={isActive('/dashboard/ai-insights')} tooltip="AI Insights">
+            <a>
               <BrainCircuit />
               <span>AI Insights</span>
               <Badge className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground group-data-[collapsed=true]:hidden">
                   Pro
               </Badge>
+            </a>
           </SidebarMenuButton>
         </Link>
       </SidebarMenuItem>

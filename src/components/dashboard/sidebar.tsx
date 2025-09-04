@@ -67,7 +67,7 @@ export function DashboardSidebar() {
                     </Link>
                 </SidebarMenuItem>
                 
-                <SidebarGroup className="pt-2 pb-0">
+                <SidebarGroup className="pt-0 pb-0">
                     {businesses.length > 0 && <SidebarGroupLabel>Businesses</SidebarGroupLabel>}
                     {businesses.map(business => {
                         const BusinessIcon = business.icon;
@@ -124,14 +124,14 @@ export function DashboardSidebar() {
          <SidebarFooter className='gap-2'>
             <div className={cn("p-2", state === 'collapsed' && 'p-0')}>
               <Card className={cn(state === 'collapsed' ? "bg-transparent border-none" : "bg-primary/10 border-primary/20 text-center")}>
-                <CardHeader className={cn("p-3", state === 'collapsed' && 'hidden')}>
-                    <CardTitle className="text-sm font-medium text-primary">Upgrade to Pro</CardTitle>
+                <CardHeader className={cn("p-2", state === 'collapsed' && 'hidden')}>
+                    <CardTitle className="text-xs font-medium text-primary">Upgrade to Pro</CardTitle>
                     <CardDescription className="text-xs">
                         Unlock all features.
                     </CardDescription>
                 </CardHeader>
-                <CardContent className={cn(state === 'collapsed' ? "p-0" : "p-3 pt-0")}>
-                     <Button size={state === 'collapsed' ? 'icon' : 'sm'} className="w-full">
+                <CardContent className={cn(state === 'collapsed' ? "p-0" : "p-2 pt-0")}>
+                     <Button size={state === 'collapsed' ? 'icon' : 'sm'} className="w-full h-8 text-xs">
                         {state === 'collapsed' ? <Rocket/> : "Upgrade"}
                      </Button>
                 </CardContent>

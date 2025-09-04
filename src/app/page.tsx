@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -37,17 +38,17 @@ export default function OnboardingPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card className="w-full max-w-4xl shadow-2xl">
-        <CardHeader className="text-center p-8">
+        <CardHeader className="text-center p-6 md:p-8">
           <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit mb-4">
             <Library className="w-8 h-8" />
           </div>
-          <CardTitle className="text-3xl font-bold font-headline">Welcome to OmniBiz Manager</CardTitle>
-          <CardDescription className="text-lg text-muted-foreground pt-2">
+          <CardTitle className="text-2xl md:text-3xl font-bold font-headline">Welcome to OmniBiz Manager</CardTitle>
+          <CardDescription className="text-md md:text-lg text-muted-foreground pt-2">
             Select the business types you operate. You can choose up to 5.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <CardContent className="p-6 md:p-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {businessTypes.map((business) => (
               <div
                 key={business.id}

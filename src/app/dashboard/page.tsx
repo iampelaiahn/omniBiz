@@ -1,3 +1,4 @@
+
 'use client';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -47,8 +48,8 @@ export default function DashboardPage() {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-3xl font-bold font-headline">Unified Dashboard</h1>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <h1 className="text-2xl md:text-3xl font-bold font-headline">Unified Dashboard</h1>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
@@ -91,7 +92,7 @@ export default function DashboardPage() {
                 </Card>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2">
                 <Card>
                     <CardHeader>
                         <CardTitle>Sales Overview</CardTitle>
@@ -134,13 +135,13 @@ export default function DashboardPage() {
 
             {businessesToShow.length > 0 && (
                 <div>
-                    <h2 className="text-2xl font-bold font-headline mb-4">Business-Specific KPIs</h2>
-                    <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
+                    <h2 className="text-xl md:text-2xl font-bold font-headline mb-4">Business-Specific KPIs</h2>
+                    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                         {businessesToShow.map((business) => (
                             <Card key={business.id}>
                                 <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                                     <div className="p-3 rounded-md bg-accent/10"><business.icon className="w-6 h-6 text-accent" /></div>
-                                    <CardTitle>{business.name}</CardTitle>
+                                    <CardTitle className="text-lg md:text-xl">{business.name}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
                                     <div className="flex justify-between text-sm"><span>Key Metric 1</span><span className="font-semibold">1,234</span></div>

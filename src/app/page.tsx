@@ -9,9 +9,11 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  type CarouselApi,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 const Logo = () => (
   <div className="flex items-center gap-2">
@@ -24,6 +26,41 @@ export default function LandingPage() {
     const plugin = React.useRef(
         Autoplay({ delay: 4000, stopOnInteraction: true })
     )
+    const [api, setApi] = React.useState<CarouselApi>()
+    const [current, setCurrent] = React.useState(0)
+
+    React.useEffect(() => {
+        if (!api) {
+            return
+        }
+
+        setCurrent(api.selectedScrollSnap())
+
+        const onSelect = () => {
+            setCurrent(api.selectedScrollSnap())
+        }
+
+        api.on("select", onSelect)
+
+        return () => {
+            api.off("select", onSelect)
+        }
+    }, [api])
+
+    const features = [
+        {
+            title: "Unified Dashboard",
+            description: "Get a bird's-eye view of all your businesses with a single, comprehensive dashboard.",
+        },
+        {
+            title: "AI-Powered Insights",
+            description: "Leverage artificial intelligence to get actionable insights and recommendations for growth.",
+        },
+        {
+            title: "Social Commerce",
+            description: "Connect your social media shops and manage your product catalog across multiple platforms.",
+        },
+    ]
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -52,7 +89,7 @@ export default function LandingPage() {
             </Button>
           </header>
           <main className="flex-1">
-            <section className="w-full pt-8">
+            <section className="w-full pt-8 md:pt-12">
               <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center text-center">
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
@@ -108,34 +145,21 @@ export default function LandingPage() {
                 <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
                   <div className="flex flex-col justify-center space-y-4">
                     <ul className="grid gap-6">
-                      <li>
-                        <div className="grid gap-1">
-                          <h3 className="text-xl font-bold">Unified Dashboard</h3>
-                          <p className="text-muted-foreground">
-                            Get a bird's-eye view of all your businesses with a single, comprehensive dashboard.
-                          </p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="grid gap-1">
-                          <h3 className="text-xl font-bold">AI-Powered Insights</h3>
-                          <p className="text-muted-foreground">
-                            Leverage artificial intelligence to get actionable insights and recommendations for growth.
-                          </p>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="grid gap-1">
-                          <h3 className="text-xl font-bold">Social Commerce</h3>
-                          <p className="text-muted-foreground">
-                            Connect your social media shops and manage your product catalog across multiple platforms.
-                          </p>
-                        </div>
-                      </li>
+                      {features.map((feature, index) => (
+                          <li key={feature.title}>
+                            <div className={cn("grid gap-1 p-4 rounded-lg transition-colors", current === index ? "bg-primary/10" : "")}>
+                              <h3 className="text-xl font-bold">{feature.title}</h3>
+                              <p className="text-muted-foreground">
+                                {feature.description}
+                              </p>
+                            </div>
+                          </li>
+                      ))}
                     </ul>
                   </div>
                    <div className="w-full max-w-2xl mx-auto">
                       <Carousel
+                        setApi={setApi}
                         opts={{
                             loop: true,
                         }}

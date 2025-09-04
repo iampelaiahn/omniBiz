@@ -1,8 +1,10 @@
+
 'use client';
 
 import { useMemo } from 'react';
 import { notFound } from 'next/navigation';
 import { businessTypes } from '@/lib/business-types';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function BusinessDetailsPage({ params }: { params: { businessId: string } }) {
   const business = useMemo(() => businessTypes.find(b => b.id === params.businessId), [params.businessId]);
@@ -26,12 +28,13 @@ export default function BusinessDetailsPage({ params }: { params: { businessId: 
                 </p>
             </div>
         </div>
-        <div className="border-2 border-dashed rounded-lg p-20 mt-8 flex flex-col items-center justify-center text-center text-muted-foreground">
-            <BusinessIcon className="w-16 h-16 mb-4" />
-            <h2 className="text-xl font-semibold mb-2">{business.name} Module</h2>
-            <p>This space is dedicated to managing your {business.name.toLowerCase()} operations.</p>
-            <p>Advanced features and business-specific KPIs will be available here soon.</p>
-        </div>
+        <Card className="mt-8">
+            <CardContent className="border-2 border-dashed rounded-lg p-20 flex flex-col items-center justify-center text-center text-muted-foreground">
+                <BusinessIcon className="w-16 h-16 mb-4" />
+                <h2 className="text-xl font-semibold mb-2">{business.name} Module</h2>
+                <p>This space is dedicated to managing your {business.name.toLowerCase()} operations. Advanced features and business-specific KPIs will be available here soon.</p>
+            </CardContent>
+        </Card>
     </div>
   );
 }

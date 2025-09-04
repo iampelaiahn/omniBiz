@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Progress } from "@/components/ui/progress"
+import Image from 'next/image';
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -84,6 +85,21 @@ export default function FreightLogisticsPage() {
                     <PlusCircle className="mr-2 h-4 w-4" />
                     New Shipment
                 </Button>
+            </div>
+
+             <div className="relative w-full h-64 rounded-lg overflow-hidden">
+                <Image
+                    src="https://picsum.photos/1200/400"
+                    alt="Freight truck on a highway"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="freight truck"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-0 left-0 p-6">
+                    <h2 className="text-2xl font-bold text-white">Real-Time Fleet Overview</h2>
+                    <p className="text-white/80">Monitor your entire fleet at a glance.</p>
+                </div>
             </div>
 
             <Tabs defaultValue="kpis">

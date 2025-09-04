@@ -135,14 +135,32 @@ export default function LandingPage() {
                       </li>
                     </ul>
                   </div>
-                   <Image
-                      src="https://picsum.photos/800/600"
-                      width="800"
-                      height="600"
-                      alt="Feature"
-                      data-ai-hint="team collaboration"
-                      className="mx-auto aspect-video overflow-hidden rounded-xl object-cover object-center sm:w-full lg:order-last"
-                    />
+                   <div className="relative group h-[400px] flex items-center justify-center lg:h-[600px]">
+                      <Image
+                          src="https://picsum.photos/800/600?grayscale&blur=1"
+                          width="800"
+                          height="600"
+                          alt="Feature Preview 2"
+                          data-ai-hint="dashboard analytics"
+                          className="w-full max-w-2xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform -rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
+                      />
+                       <Image
+                          src="https://picsum.photos/800/600?grayscale"
+                          width="800"
+                          height="600"
+                          alt="Feature Preview 3"
+                          data-ai-hint="mobile app screen"
+                          className="w-full max-w-2xl rounded-xl shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform rotate-6 transition-all duration-300 group-hover:rotate-0 group-hover:scale-100"
+                      />
+                      <Image
+                          src="https://picsum.photos/800/600"
+                          width="800"
+                          height="600"
+                          alt="Feature Preview"
+                          data-ai-hint="team collaboration"
+                          className="w-full max-w-2xl rounded-xl shadow-2xl relative z-10 transition-all duration-300 group-hover:scale-105"
+                      />
+                    </div>
                 </div>
               </div>
             </section>

@@ -122,21 +122,6 @@ export function DashboardSidebar() {
             </SidebarMenu>
         </SidebarContent>
          <SidebarFooter className='gap-2'>
-            <div className={cn("p-2", state === 'collapsed' && 'p-0')}>
-              <Card className={cn(state === 'collapsed' ? "bg-transparent border-none" : "bg-primary/10 border-primary/20 text-center")}>
-                <CardHeader className={cn("p-2", state === 'collapsed' && 'hidden')}>
-                    <CardTitle className="text-xs font-medium text-primary">Upgrade to Pro</CardTitle>
-                    <CardDescription className="text-xs">
-                        Unlock all features.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className={cn(state === 'collapsed' ? "p-0" : "p-2 pt-0")}>
-                     <Button size={state === 'collapsed' ? 'icon' : 'sm'} className="w-full h-8 text-xs">
-                        {state === 'collapsed' ? <Rocket/> : "Upgrade"}
-                     </Button>
-                </CardContent>
-              </Card>
-            </div>
             <SidebarSeparator/>
             <SidebarMenu>
                  <SidebarMenuItem>

@@ -2,7 +2,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Library, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -15,13 +15,7 @@ import Autoplay from "embla-carousel-autoplay"
 import React from 'react';
 import { cn } from '@/lib/utils';
 import SignUpModal from '@/components/auth/sign-up-modal';
-
-const Logo = () => (
-  <div className="flex items-center gap-2">
-    <Library className="h-6 w-6 text-primary" />
-    <span className="text-xl font-bold">OmniBiz</span>
-  </div>
-);
+import { LogoWithText } from '@/components/logo';
 
 export default function LandingPage() {
     const plugin = React.useRef(
@@ -70,7 +64,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/80 backdrop-blur-sm sticky top-0 z-50">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
-          <Logo />
+          <LogoWithText />
         </Link>
         <nav className="ml-auto hidden gap-4 sm:gap-6 lg:flex">
           <Link href="#features" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>

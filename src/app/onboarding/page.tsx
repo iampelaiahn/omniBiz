@@ -3,11 +3,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Library } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { businessTypes } from "@/lib/business-types";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
 
 export default function OnboardingBusinessSelectionPage() {
   const router = useRouter();
@@ -40,7 +41,7 @@ export default function OnboardingBusinessSelectionPage() {
       <Card className="w-full max-w-4xl shadow-2xl">
         <CardHeader className="text-center p-6 md:p-8">
           <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit mb-4">
-            <Library className="w-8 h-8" />
+            <Logo className="w-8 h-8" />
           </div>
           <CardTitle className="text-2xl md:text-3xl font-bold font-headline">Setup Your Businesses</CardTitle>
           <CardDescription className="text-md md:text-lg text-muted-foreground pt-2">

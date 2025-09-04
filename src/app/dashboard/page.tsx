@@ -1,9 +1,9 @@
 
 'use client';
 
-import { ArrowUpRight, Calendar as CalendarIcon, MoreHorizontal, Users, Briefcase, Smile, TrendingUp, Download } from 'lucide-react';
+import { ArrowUpRight, DollarSign, Users, CreditCard, Activity, Calendar as CalendarIcon, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -13,252 +13,204 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { BarChart, Bar, ResponsiveContainer, XAxis, Tooltip, CartesianGrid } from 'recharts';
-import { Badge } from '@/components/ui/badge';
-import Image from 'next/image';
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  LineChart,
+  Line,
+  CartesianGrid,
+} from 'recharts';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-const totalProfitData = [
-  { name: 'Jan', profit: 2000 },
-  { name: 'Feb', profit: 2500 },
-  { name: 'Mar', profit: 3000 },
-  { name: 'Apr', profit: 2800 },
-  { name: 'May', profit: 3500 },
-  { name: 'Jun', profit: 4000 },
-  { name: 'Jul', profit: 4200 },
-  { name: 'Aug', profit: 4500 },
-  { name: 'Sep', profit: 4800 },
-  { name: 'Oct', profit: 5200 },
-  { name: 'Nov', profit: 5500 },
-  { name: 'Dec', profit: 6000 },
+
+const salesData = [
+    { name: 'Jan', revenue: 4000 },
+    { name: 'Feb', revenue: 3000 },
+    { name: 'Mar', revenue: 5000 },
+    { name: 'Apr', revenue: 4500 },
+    { name: 'May', revenue: 6000 },
+    { name: 'Jun', revenue: 5500 },
 ];
 
-const topClientsData = [
-  { name: 'PIMMS Ltd', progress: [4, 6, 8, 5, 7], value: '$2k' },
-  { name: 'Hilton Hotel', progress: [3, 5, 6, 4, 6], value: '$1.5k' },
-  { name: 'HIND Construction', progress: [2, 4, 5, 3, 5], value: '$900k' },
-  { name: 'Keystone Construction', progress: [1, 3, 4, 2, 4], value: '$700k' },
+const customerData = [
+  { month: '2024-01', customers: 200 },
+  { month: '2024-02', customers: 250 },
+  { month: '2024-03', customers: 300 },
+  { month: '2024-04', customers: 350 },
+  { month: '2024-05', customers: 400 },
+  { month: '2024-06', customers: 600 },
 ];
 
-const clientsInProgress = [
-    { client: 'PIMMS Ltd', matter: 'PIMMS Acquisition Company', type: 'General', billable: 'USD 320/h' },
-    { client: 'Keystone Construction', matter: 'Construction Permits', type: 'General', billable: 'USD 300/h' },
-    { client: 'HIND Construction', matter: 'General Consulting & Advice', type: 'General', billable: 'USD 150/h' },
-    { client: 'Volga', matter: 'Insurance Consultant', type: 'General', billable: 'USD 250/h' },
-    { client: 'TD Warehouse', matter: 'Consulting', type: 'General', billable: 'USD 300/h' },
+const recentSales = [
+    { name: 'Olivia Martin', email: 'olivia.martin@email.com', amount: '+$1,999.00', avatar: 'https://picsum.photos/40/40?a=1' },
+    { name: 'Jackson Lee', email: 'jackson.lee@email.com', amount: '+$39.00', avatar: 'https://picsum.photos/40/40?a=2' },
+    { name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', amount: '+$299.00', avatar: 'https://picsum.photos/40/40?a=3' },
+    { name: 'William Kim', email: 'will@email.com', amount: '+$99.00', avatar: 'https://picsum.photos/40/40?a=4' },
+    { name: 'Sofia Davis', email: 'sofia.davis@email.com', amount: '+$39.00', avatar: 'https://picsum.photos/40/40?a=5' },
 ];
-
-const progressCases = [
-    {
-        client: 'Hilton Hotels',
-        title: 'Consulting & Advice',
-        consultant: 'Christopher Langford',
-        status: 'Waiting Document',
-        priority: 'High'
-    },
-    {
-        client: 'Paris Client',
-        title: 'Criminal Cases',
-        consultant: 'Emily Johnson',
-        status: 'In Progress',
-        priority: 'Low'
-    }
-]
 
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Company Overview</h1>
-        <Button variant="outline">
-          <Download className="mr-2 h-4 w-4" />
-          Export
-        </Button>
+        <h1 className="text-3xl font-bold">Unified Dashboard</h1>
+         <div className="flex items-center gap-4">
+            <Button variant="outline">
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                This Month
+            </Button>
+            <Button>
+                <Download className="mr-2 h-4 w-4" />
+                Download
+            </Button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Total Profit Card */}
-        <Card className="lg:col-span-2 bg-gradient-to-br from-primary/20 to-card">
-          <CardHeader>
-            <CardTitle className="flex justify-between items-center">
-              <span>Total profit</span>
-              <Button variant="outline" size="sm">
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                12 Sep 2024 - 12 Oct 2024
-              </Button>
-            </CardTitle>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="flex items-baseline gap-4">
-                <p className="text-4xl font-bold">$102,524.20</p>
-                <span className="text-sm text-green-500 flex items-center">
-                    <ArrowUpRight className="h-4 w-4" />
-                    +20%
-                </span>
-            </div>
-            <div className="h-[120px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={totalProfitData} margin={{ top: 30, right: 0, left: 0, bottom: 0 }}>
-                  <Tooltip
-                    cursor={{ fill: 'transparent' }}
-                    content={({ active, payload }) => {
+            <div className="text-2xl font-bold">$45,231.89</div>
+            <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">New Customers</CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+2350</div>
+            <p className="text-xs text-muted-foreground">+180.1% from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Sales</CardTitle>
+            <CreditCard className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+12,234</div>
+            <p className="text-xs text-muted-foreground">+19% from last month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Active Now</CardTitle>
+            <Activity className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+573</div>
+            <p className="text-xs text-muted-foreground">+201 since last hour</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-7 gap-6">
+        <Card className="lg:col-span-4">
+          <CardHeader>
+            <CardTitle>Sales Overview</CardTitle>
+            <CardDescription>A summary of your revenue over the last 6 months.</CardDescription>
+          </CardHeader>
+          <CardContent className="pl-2">
+            <ResponsiveContainer width="100%" height={350}>
+                <BarChart data={salesData}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="name" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+                    <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value/1000}k`}/>
+                    <Tooltip
+                        cursor={{ fill: 'hsl(var(--muted))' }}
+                        content={({ active, payload }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="bg-background p-2 border rounded-lg shadow-lg">
+                                <p className="text-sm font-bold">{`$${payload[0].value?.toLocaleString()}`}</p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                    />
+                    <Bar dataKey="revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Customer Growth</CardTitle>
+            <CardDescription>A summary of new customer acquisition over the last 6 months.</CardDescription>
+          </CardHeader>
+           <CardContent className="pl-2">
+            <ResponsiveContainer width="100%" height={350}>
+              <LineChart data={customerData}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => value.substring(5)}/>
+                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+                <Tooltip
+                    cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: "3 3" }}
+                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
                           <div className="bg-background p-2 border rounded-lg shadow-lg">
-                            <p className="text-sm font-bold">{`$${payload[0].value}`}</p>
+                            <p className="text-sm font-bold">{`${payload[0].value} new customers`}</p>
                           </div>
                         );
                       }
                       return null;
                     }}
-                  />
-                  <defs>
-                    <linearGradient id="colorProfit" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4}/>
-                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <Bar dataKey="profit" fill="url(#colorProfit)" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm">
-                <div className="flex items-start gap-2">
-                    <div className="p-2 rounded-md bg-primary/10"><TrendingUp className="w-5 h-5 text-primary" /></div>
-                    <div>
-                        <p className="text-muted-foreground">Avg. monthly growing</p>
-                        <p className="font-bold text-lg">3.21%</p>
-                    </div>
-                </div>
-                 <div className="flex items-start gap-2">
-                    <div className="p-2 rounded-md bg-primary/10"><Users className="w-5 h-5 text-primary" /></div>
-                    <div>
-                        <p className="text-muted-foreground">Increase in client numbers</p>
-                        <p className="font-bold text-lg">2.20%</p>
-                    </div>
-                </div>
-                 <div className="flex items-start gap-2">
-                    <div className="p-2 rounded-md bg-primary/10"><Briefcase className="w-5 h-5 text-primary" /></div>
-                    <div>
-                        <p className="text-muted-foreground">Increase in success cases</p>
-                        <p className="font-bold text-lg">97.5%</p>
-                    </div>
-                </div>
-                 <div className="flex items-start gap-2">
-                    <div className="p-2 rounded-md bg-primary/10"><Smile className="w-5 h-5 text-primary" /></div>
-                    <div>
-                        <p className="text-muted-foreground">Return client growth</p>
-                        <p className="font-bold text-lg">62.1%</p>
-                    </div>
-                </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Top Clients Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex justify-between items-center">
-              <div>
-                <p>Top Clients</p>
-                <p className="text-sm font-normal text-muted-foreground">Top Clients by Billable Hours</p>
-              </div>
-              <MoreHorizontal className="text-muted-foreground" />
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {topClientsData.map((client) => (
-                <div key={client.name} className="flex items-center">
-                  <span className="w-1/3 text-sm font-medium">{client.name}</span>
-                  <div className="flex-1 flex items-center gap-1">
-                    {client.progress.map((p, i) => (
-                      <div key={i} className="h-6 flex-1 rounded-sm" style={{ backgroundColor: `hsl(var(--primary) / ${p / 10})`}}></div>
-                    ))}
-                  </div>
-                  <span className="ml-4 text-sm font-semibold">{client.value}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Client in progress Card */}
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex justify-between items-center">
-              <span>Client in progress</span>
-              <MoreHorizontal className="text-muted-foreground" />
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>CLIENT</TableHead>
-                  <TableHead>MATTER</TableHead>
-                  <TableHead>TYPE</TableHead>
-                  <TableHead>BILLABLE</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {clientsInProgress.map((client, index) => (
-                  <TableRow key={index}>
-                    <TableCell className="font-medium">{client.client}</TableCell>
-                    <TableCell>{client.matter}</TableCell>
-                    <TableCell>{client.type}</TableCell>
-                    <TableCell className="font-semibold">{client.billable}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        {/* Progress Case Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex justify-between items-center">
-              <span>Progress Case</span>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="sm">This Week</Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  <DropdownMenuItem>This Month</DropdownMenuItem>
-                  <DropdownMenuItem>This Year</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {progressCases.map((pCase, i) => (
-                <div key={i} className="p-4 border rounded-lg space-y-2">
-                    <div className="flex justify-between items-start">
-                        <div>
-                            <p className="font-bold text-primary">{pCase.client}</p>
-                            <p className="font-semibold">{pCase.title}</p>
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-                                <Image src="https://picsum.photos/24/24" alt="consultant" width={24} height={24} className="rounded-full" data-ai-hint="person face" />
-                                <span>{pCase.consultant}</span>
-                            </div>
-                        </div>
-                        <Badge variant={pCase.priority === 'High' ? 'destructive' : 'secondary'} className={pCase.priority === 'Low' ? "bg-green-100 text-green-800" : ""}>{pCase.priority}</Badge>
-                    </div>
-                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span className="font-semibold">Status:</span>
-                        <span>{pCase.status}</span>
-                    </div>
-                </div>
-            ))}
-            <Button className="w-full" variant="outline">View All</Button>
+                 />
+                <Line type="monotone" dataKey="customers" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 8, fill: 'hsl(var(--primary))' }} />
+              </LineChart>
+            </ResponsiveContainer>
           </CardContent>
         </Card>
       </div>
+
+       <Card>
+        <CardHeader>
+          <CardTitle>Recent Sales</CardTitle>
+          <CardDescription>
+            You made 265 sales this month.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Customer</TableHead>
+                        <TableHead className="text-right">Amount</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {recentSales.map((sale, index) => (
+                    <TableRow key={index}>
+                        <TableCell>
+                            <div className="flex items-center gap-4">
+                                <Avatar className="h-9 w-9">
+                                    <AvatarImage src={sale.avatar} alt="Avatar" />
+                                    <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <div className="font-medium">{sale.name}</div>
+                                    <div className="text-sm text-muted-foreground">{sale.email}</div>
+                                </div>
+                            </div>
+                        </TableCell>
+                        <TableCell className="text-right font-medium">{sale.amount}</TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+      </Card>
+
     </div>
   );
 }

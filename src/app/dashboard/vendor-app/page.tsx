@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useState } from 'react';
 import AddProductModal from '@/components/dashboard/add-product-modal';
+import VendorAppSettingsModal from '@/components/dashboard/vendor-app-settings-modal';
 
 const productExamples = [
   { name: 'Espresso', price: '$3.00', stock: 150, status: 'Active' },
@@ -24,10 +25,12 @@ const stockExamples = [
 
 export default function VendorAppPage() {
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState(false);
+    const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
 
     return (
         <>
             <AddProductModal open={isAddProductModalOpen} onOpenChange={setIsAddProductModalOpen} />
+            <VendorAppSettingsModal open={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen} />
             <div className="space-y-8">
                 <div className="flex items-center justify-between">
                      <div className="flex items-center gap-4">
@@ -41,7 +44,7 @@ export default function VendorAppPage() {
                             </p>
                         </div>
                     </div>
-                    <Button>
+                    <Button onClick={() => setIsSettingsModalOpen(true)}>
                         <Settings className="mr-2 h-4 w-4" />
                         App Settings
                     </Button>

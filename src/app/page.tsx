@@ -9,6 +9,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
@@ -290,6 +292,8 @@ export default function LandingPage() {
                             </Card>
                         </CarouselItem>
                     </CarouselContent>
+                    <CarouselPrevious />
+                    <CarouselNext />
                   </Carousel>
                 </div>
             </div>

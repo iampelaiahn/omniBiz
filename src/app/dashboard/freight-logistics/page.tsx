@@ -95,69 +95,76 @@ export default function FreightLogisticsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="relative w-full min-h-[200px] rounded-lg overflow-hidden">
-                    <Image
-                        src="https://picsum.photos/600/400"
-                        alt="Freight truck on a highway"
-                        fill
-                        className="object-cover"
-                        data-ai-hint="freight truck"
-                    />
-                </div>
-                 <Carousel className="w-full max-w-sm">
+                <Carousel className="w-full relative group">
                     <CarouselContent>
                         <CarouselItem>
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-sm font-medium">Total Shipments</CardTitle>
-                                    <Package className="h-4 w-4 text-muted-foreground" />
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="text-2xl font-bold">1,254</div>
-                                    <p className="text-xs text-muted-foreground">+12% from last month</p>
-                                </CardContent>
-                            </Card>
+                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400"
+                                    alt="Freight truck on a highway"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="freight truck"
+                                />
+                             </div>
                         </CarouselItem>
                         <CarouselItem>
-                             <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-sm font-medium">Vehicles In-Transit</CardTitle>
-                                    <Truck className="h-4 w-4 text-muted-foreground" />
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="text-2xl font-bold">32</div>
-                                    <p className="text-xs text-muted-foreground">28 active, 4 idle</p>
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                        <CarouselItem>
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-sm font-medium">Average Delivery Time</CardTitle>
-                                    <Clock className="h-4 w-4 text-muted-foreground" />
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="text-2xl font-bold">2.5 days</div>
-                                    <p className="text-xs text-muted-foreground">-5% from last month</p>
-                                </CardContent>
-                            </Card>
-                        </CarouselItem>
-                        <CarouselItem>
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-sm font-medium">Active Drivers</CardTitle>
-                                    <Users className="h-4 w-4 text-muted-foreground" />
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="text-2xl font-bold">45</div>
-                                    <p className="text-xs text-muted-foreground">3 new drivers this month</p>
-                                </CardContent>
-                            </Card>
+                             <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=2"
+                                    alt="Warehouse with packages"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="warehouse packages"
+                                />
+                             </div>
                         </CarouselItem>
                     </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
+                    <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Carousel>
+                <div className="grid grid-cols-2 gap-6">
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Total Shipments</CardTitle>
+                            <Package className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">1,254</div>
+                            <p className="text-xs text-muted-foreground">+12% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Vehicles In-Transit</CardTitle>
+                            <Truck className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">32</div>
+                            <p className="text-xs text-muted-foreground">28 active, 4 idle</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Average Delivery Time</CardTitle>
+                            <Clock className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">2.5 days</div>
+                            <p className="text-xs text-muted-foreground">-5% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Active Drivers</CardTitle>
+                            <Users className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">45</div>
+                            <p className="text-xs text-muted-foreground">3 new drivers this month</p>
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
 
             <Tabs defaultValue="kpis">

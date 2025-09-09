@@ -1,5 +1,5 @@
 
-import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer } from 'lucide-react';
+import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -88,7 +88,49 @@ export default function FreightLogisticsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="relative w-full h-64 rounded-lg overflow-hidden">
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Total Shipments</CardTitle>
+                            <Package className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">1,254</div>
+                            <p className="text-xs text-muted-foreground">+12% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Vehicles In-Transit</CardTitle>
+                            <Truck className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">32</div>
+                            <p className="text-xs text-muted-foreground">28 active, 4 idle</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Average Delivery Time</CardTitle>
+                            <Clock className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">2.5 days</div>
+                            <p className="text-xs text-muted-foreground">-5% from last month</p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Active Drivers</CardTitle>
+                            <Users className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">45</div>
+                            <p className="text-xs text-muted-foreground">3 new drivers this month</p>
+                        </CardContent>
+                    </Card>
+                </div>
+                 <div className="relative w-full min-h-[200px] rounded-lg overflow-hidden">
                     <Image
                         src="https://picsum.photos/600/400"
                         alt="Freight truck on a highway"
@@ -96,13 +138,6 @@ export default function FreightLogisticsPage() {
                         className="object-cover"
                         data-ai-hint="freight truck"
                     />
-                </div>
-                <div className="flex flex-col justify-center">
-                    <h2 className="text-2xl font-bold">Real-Time Fleet Overview</h2>
-                    <p className="text-muted-foreground mt-2">
-                        Monitor your entire fleet at a glance. Get real-time updates on location, status, and driver performance to ensure optimal efficiency and on-time deliveries.
-                    </p>
-                    <Button variant="outline" className="mt-4 w-fit">View Fleet Map</Button>
                 </div>
             </div>
 

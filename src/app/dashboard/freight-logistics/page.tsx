@@ -7,6 +7,13 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Progress } from "@/components/ui/progress"
 import Image from 'next/image';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -97,48 +104,60 @@ export default function FreightLogisticsPage() {
                         data-ai-hint="freight truck"
                     />
                 </div>
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Total Shipments</CardTitle>
-                            <Package className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">1,254</div>
-                            <p className="text-xs text-muted-foreground">+12% from last month</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Vehicles In-Transit</CardTitle>
-                            <Truck className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">32</div>
-                            <p className="text-xs text-muted-foreground">28 active, 4 idle</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Average Delivery Time</CardTitle>
-                            <Clock className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">2.5 days</div>
-                            <p className="text-xs text-muted-foreground">-5% from last month</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Active Drivers</CardTitle>
-                            <Users className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-2xl font-bold">45</div>
-                            <p className="text-xs text-muted-foreground">3 new drivers this month</p>
-                        </CardContent>
-                    </Card>
-                </div>
+                 <Carousel className="w-full max-w-sm">
+                    <CarouselContent>
+                        <CarouselItem>
+                            <Card>
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-sm font-medium">Total Shipments</CardTitle>
+                                    <Package className="h-4 w-4 text-muted-foreground" />
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">1,254</div>
+                                    <p className="text-xs text-muted-foreground">+12% from last month</p>
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-sm font-medium">Vehicles In-Transit</CardTitle>
+                                    <Truck className="h-4 w-4 text-muted-foreground" />
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">32</div>
+                                    <p className="text-xs text-muted-foreground">28 active, 4 idle</p>
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-sm font-medium">Average Delivery Time</CardTitle>
+                                    <Clock className="h-4 w-4 text-muted-foreground" />
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">2.5 days</div>
+                                    <p className="text-xs text-muted-foreground">-5% from last month</p>
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-sm font-medium">Active Drivers</CardTitle>
+                                    <Users className="h-4 w-4 text-muted-foreground" />
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">45</div>
+                                    <p className="text-xs text-muted-foreground">3 new drivers this month</p>
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                    </CarouselContent>
+                    <CarouselPrevious />
+                    <CarouselNext />
+                </Carousel>
             </div>
 
             <Tabs defaultValue="kpis">

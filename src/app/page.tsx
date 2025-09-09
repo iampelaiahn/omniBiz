@@ -233,6 +233,62 @@ export default function LandingPage() {
                                 </CardContent>
                             </Card>
                         </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=6"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 6"
+                                        data-ai-hint="financial reports"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=7"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 7"
+                                        data-ai-hint="project management"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=8"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 8"
+                                        data-ai-hint="logistics tracking"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=9"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 9"
+                                        data-ai-hint="e-commerce platform"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
                     </CarouselContent>
                   </Carousel>
                 </div>

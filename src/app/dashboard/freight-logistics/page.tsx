@@ -90,10 +90,6 @@ export default function FreightLogisticsPage() {
                         </p>
                     </div>
                 </div>
-                <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    New Shipment
-                </Button>
             </div>
 
             <Carousel className="w-full relative group">
@@ -570,7 +566,14 @@ export default function FreightLogisticsPage() {
                         </TableBody>
                     </Table>
                 </CardContent>
+                <CardFooter className="justify-end">
+                    <Button>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        New Shipment
+                    </Button>
+                </CardFooter>
             </Card>
         </div>
     );
-}
+    
+    

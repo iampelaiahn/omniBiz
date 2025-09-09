@@ -167,7 +167,7 @@ export default function LandingPage() {
                             <Card>
                                 <CardContent className="flex aspect-square items-center justify-center p-0">
                                     <Image
-                                        src="https://picsum.photos/800/800"
+                                        src="https://picsum.photos/800/800?a=1"
                                         width="800"
                                         height="800"
                                         alt="Feature 1"
@@ -181,7 +181,7 @@ export default function LandingPage() {
                             <Card>
                                 <CardContent className="flex aspect-square items-center justify-center p-0">
                                     <Image
-                                        src="https://picsum.photos/800/800?grayscale"
+                                        src="https://picsum.photos/800/800?a=2"
                                         width="800"
                                         height="800"
                                         alt="Feature 2"
@@ -195,11 +195,39 @@ export default function LandingPage() {
                             <Card>
                                 <CardContent className="flex aspect-square items-center justify-center p-0">
                                     <Image
-                                        src="https://picsum.photos/800/800?blur=1"
+                                        src="https://picsum.photos/800/800?a=3"
                                         width="800"
                                         height="800"
                                         alt="Feature 3"
                                         data-ai-hint="team collaboration"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=4"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 4"
+                                        data-ai-hint="inventory management"
+                                        className="w-full h-full object-cover rounded-xl"
+                                    />
+                                </CardContent>
+                            </Card>
+                        </CarouselItem>
+                        <CarouselItem>
+                            <Card>
+                                <CardContent className="flex aspect-square items-center justify-center p-0">
+                                    <Image
+                                        src="https://picsum.photos/800/800?a=5"
+                                        width="800"
+                                        height="800"
+                                        alt="Feature 5"
+                                        data-ai-hint="customer relationship"
                                         className="w-full h-full object-cover rounded-xl"
                                     />
                                 </CardContent>
@@ -310,3 +338,5 @@ export default function LandingPage() {
     </>
   );
 }
+
+    

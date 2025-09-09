@@ -88,6 +88,15 @@ export default function FreightLogisticsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="relative w-full min-h-[200px] rounded-lg overflow-hidden">
+                    <Image
+                        src="https://picsum.photos/600/400"
+                        alt="Freight truck on a highway"
+                        fill
+                        className="object-cover"
+                        data-ai-hint="freight truck"
+                    />
+                </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -129,15 +138,6 @@ export default function FreightLogisticsPage() {
                             <p className="text-xs text-muted-foreground">3 new drivers this month</p>
                         </CardContent>
                     </Card>
-                </div>
-                 <div className="relative w-full min-h-[200px] rounded-lg overflow-hidden">
-                    <Image
-                        src="https://picsum.photos/600/400"
-                        alt="Freight truck on a highway"
-                        fill
-                        className="object-cover"
-                        data-ai-hint="freight truck"
-                    />
                 </div>
             </div>
 

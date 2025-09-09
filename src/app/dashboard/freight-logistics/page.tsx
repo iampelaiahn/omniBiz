@@ -1,5 +1,5 @@
 
-import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users, Warehouse, ArrowRight } from 'lucide-react';
+import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users, Warehouse, ArrowRight, Award, Wrench, Smile, Banknote } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -201,6 +201,281 @@ export default function FreightLogisticsPage() {
                                     <CardContent>
                                         <div className="text-2xl font-bold">92%</div>
                                         <p className="text-xs text-muted-foreground">utilization rate</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=3"
+                                    alt="Truck driver in cabin"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="truck driver"
+                                />
+                             </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Top Driver</CardTitle>
+                                        <Award className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">John D.</div>
+                                        <p className="text-xs text-muted-foreground">99.8% on-time rate</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Avg. Driver Rating</CardTitle>
+                                        <Star className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">4.8/5</div>
+                                        <p className="text-xs text-muted-foreground">Based on 250 reviews</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Hours Driven (Week)</CardTitle>
+                                        <Clock className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">1,850</div>
+                                        <p className="text-xs text-muted-foreground">Across all drivers</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Available Drivers</CardTitle>
+                                        <Users className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">8</div>
+                                        <p className="text-xs text-muted-foreground">Ready for dispatch</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                             <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=4"
+                                    alt="Mechanic working on a truck engine"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="truck maintenance"
+                                />
+                             </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Vehicles Servicing</CardTitle>
+                                        <Wrench className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">3</div>
+                                        <p className="text-xs text-muted-foreground">Currently in maintenance</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Upcoming Service</CardTitle>
+                                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">5</div>
+                                        <p className="text-xs text-muted-foreground">Due in next 7 days</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Avg. Vehicle Uptime</CardTitle>
+                                        <Clock className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">99.5%</div>
+                                        <p className="text-xs text-muted-foreground">Industry-leading reliability</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Maintenance Cost</CardTitle>
+                                        <Banknote className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">$2,150</div>
+                                        <p className="text-xs text-muted-foreground">This month to date</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    </CarouselItem>
+                     <CarouselItem>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=5"
+                                    alt="Customer signing for a delivery"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="customer delivery"
+                                />
+                             </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Customer Rating</CardTitle>
+                                        <Smile className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">4.9/5</div>
+                                        <p className="text-xs text-muted-foreground">Avg. from all clients</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">New Clients</CardTitle>
+                                        <Users className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">12</div>
+                                        <p className="text-xs text-muted-foreground">This month</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Support Tickets</CardTitle>
+                                        <FileText className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">2</div>
+                                        <p className="text-xs text-muted-foreground">Open tickets</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Client Retention</CardTitle>
+                                        <BarChart2 className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">92%</div>
+                                        <p className="text-xs text-muted-foreground">Year-over-year</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=6"
+                                    alt="Financial charts and graphs"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="financial charts"
+                                />
+                             </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+                                        <Banknote className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">$1.2M</div>
+                                        <p className="text-xs text-muted-foreground">Year to date</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Net Profit</CardTitle>
+                                        <BarChart2 className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">$250K</div>
+                                        <p className="text-xs text-muted-foreground">20.8% margin</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Accounts Receivable</CardTitle>
+                                        <FileText className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">$85K</div>
+                                        <p className="text-xs text-muted-foreground">Awaiting payment</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Operational Cost</CardTitle>
+                                        <Banknote className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">$950K</div>
+                                        <p className="text-xs text-muted-foreground">Year to date</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    </CarouselItem>
+                    <CarouselItem>
+                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
+                                <Image
+                                    src="https://picsum.photos/600/400?a=7"
+                                    alt="Compliance documents and checklist"
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint="compliance documents"
+                                />
+                             </div>
+                            <div className="grid grid-cols-2 gap-6">
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Compliance Score</CardTitle>
+                                        <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">100%</div>
+                                        <p className="text-xs text-muted-foreground">All regulations met</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">License Renewals</CardTitle>
+                                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">3</div>
+                                        <p className="text-xs text-muted-foreground">Due in next 90 days</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Incident Rate</CardTitle>
+                                        <BarChart2 className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">0.1%</div>
+                                        <p className="text-xs text-muted-foreground">Per 1,000 shipments</p>
+                                    </CardContent>
+                                </Card>
+                                <Card>
+                                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                        <CardTitle className="text-sm font-medium">Safety Rating</CardTitle>
+                                        <Star className="h-4 w-4 text-muted-foreground" />
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="text-2xl font-bold">Excellent</div>
+                                        <p className="text-xs text-muted-foreground">DOT safety rating</p>
                                     </CardContent>
                                 </Card>
                             </div>

@@ -30,7 +30,7 @@ const appSettingsSchema = z.object({
 
 type AppSettingsFormValues = z.infer<typeof appSettingsSchema>;
 
-interface VendorAppSettingsFormProps {
+interface POSManagerSettingsFormProps {
     setOpen: (open: boolean) => void;
 }
 
@@ -47,7 +47,7 @@ const permissions = [
     }
 ]
 
-export default function VendorAppSettingsForm({ setOpen }: VendorAppSettingsFormProps) {
+export default function POSManagerSettingsForm({ setOpen }: POSManagerSettingsFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -69,7 +69,7 @@ export default function VendorAppSettingsForm({ setOpen }: VendorAppSettingsForm
     
     toast({
       title: 'Settings Saved!',
-      description: `Your Vendor App settings have been updated.`,
+      description: `Your POS Manager settings have been updated.`,
     });
     setIsLoading(false);
     setOpen(false);

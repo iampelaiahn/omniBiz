@@ -125,10 +125,10 @@ export function DashboardSidebar() {
                         </Link>
                     </SidebarMenuItem>
                      <SidebarMenuItem>
-                        <Link href={createLink('/dashboard/vendor-app')}>
-                            <SidebarMenuButton isActive={isActive('/dashboard/vendor-app')} tooltip={{children: "Vendor App"}}>
+                        <Link href={createLink('/dashboard/pos-manager')}>
+                            <SidebarMenuButton isActive={isActive('/dashboard/pos-manager')} tooltip={{children: "POS Manager"}}>
                                 <TabletSmartphone />
-                                <span>Vendor App</span>
+                                <span>POS Manager</span>
                             </SidebarMenuButton>
                         </Link>
                     </SidebarMenuItem>

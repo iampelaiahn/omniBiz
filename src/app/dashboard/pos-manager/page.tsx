@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useState } from 'react';
 import AddProductModal from '@/components/dashboard/add-product-modal';
-import VendorAppSettingsModal from '@/components/dashboard/vendor-app-settings-modal';
+import POSManagerSettingsModal from '@/components/dashboard/pos-manager-settings-modal';
 
 const productExamples = [
   { name: 'Espresso', price: '$3.00', stock: 150, status: 'Active' },
@@ -23,14 +23,14 @@ const stockExamples = [
 ];
 
 
-export default function VendorAppPage() {
+export default function POSManagerPage() {
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState(false);
     const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
 
     return (
         <>
             <AddProductModal open={isAddProductModalOpen} onOpenChange={setIsAddProductModalOpen} />
-            <VendorAppSettingsModal open={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen} />
+            <POSManagerSettingsModal open={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen} />
             <div className="space-y-8">
                 <div className="flex items-center justify-between">
                      <div className="flex items-center gap-4">
@@ -38,7 +38,7 @@ export default function VendorAppPage() {
                             <TabletSmartphone className="w-8 h-8 text-primary" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold font-headline">Vendor App POS Manager</h1>
+                            <h1 className="text-3xl font-bold font-headline">POS Manager</h1>
                             <p className="text-muted-foreground max-w-2xl">
                                 The central hub within your OmniBiz app to remotely control products, pricing, inventory, and staff permissions on all cashier-facing devices.
                             </p>
@@ -57,7 +57,7 @@ export default function VendorAppPage() {
                             Product & Catalog Management
                         </CardTitle>
                         <CardDescription>
-                            This is the master editor for your entire product catalog. Any change made here is flagged as a "pending update" for all connected Vendor Apps.
+                            This is the master editor for your entire product catalog. Any change made here is flagged as a "pending update" for all connected POS devices.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -150,10 +150,10 @@ export default function VendorAppPage() {
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Palette className="w-6 h-6" />
-                                Vendor App UI Customization
+                                POS UI Customization
                             </CardTitle>
                             <CardDescription>
-                               Control the layout of the sales screen on the Vendor App to optimize it for your specific business.
+                               Control the layout of the sales screen on the POS device to optimize it for your specific business.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>

@@ -27,7 +27,7 @@ export function DashboardHeader() {
             <span className="sr-only">Toggle Menu</span>
         </Button>
 
-        <div className={cn(state === 'collapsed' ? 'flex' : 'hidden', 'items-center gap-2 md:flex')}>
+        <div className="hidden items-center gap-2 md:flex">
             <LogoWithText />
         </div>
         

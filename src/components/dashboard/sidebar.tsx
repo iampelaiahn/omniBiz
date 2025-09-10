@@ -48,7 +48,6 @@ export function DashboardSidebar() {
     <Sidebar collapsible="icon" className="border-r bg-sidebar">
         <SidebarHeader>
              <div className="flex flex-col items-start gap-4">
-                {state === 'expanded' && <LogoWithText />}
                  <Button
                     variant="ghost"
                     size="icon"

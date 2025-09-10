@@ -276,7 +276,7 @@ const SidebarTrigger = React.forwardRef<
             onClick={toggleSidebar}
             {...props}
         >
-            <ChevronsRight className="h-5 w-5 transition-transform duration-200 group-data-[state=expanded]/sidebar-wrapper:rotate-180" />
+            <PanelLeft className="h-5 w-5" />
             <span className="sr-only">{state === 'expanded' ? 'Collapse' : 'Expand'} Sidebar</span>
         </Button>
     )

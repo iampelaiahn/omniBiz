@@ -15,6 +15,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { type LucideIcon } from 'lucide-react';
@@ -210,6 +211,27 @@ const vehicleData: VehicleDataType[] = [
 
 export default function FreightLogisticsPage() {
     const [selectedFeature, setSelectedFeature] = React.useState<AdvancedTool | null>(null);
+    const [api, setApi] = React.useState<CarouselApi>()
+    const [current, setCurrent] = React.useState(0)
+ 
+    React.useEffect(() => {
+        if (!api) {
+        return
+        }
+    
+        setCurrent(api.selectedScrollSnap())
+    
+        const onSelect = () => {
+             setCurrent(api.selectedScrollSnap())
+        }
+    
+        api.on("select", onSelect)
+    
+        return () => {
+            api.off("select", onSelect)
+        }
+    }, [api])
+
     return (
         <>
         <FeatureModal
@@ -232,7 +254,7 @@ export default function FreightLogisticsPage() {
                 </div>
             </div>
 
-            <Carousel className="w-full relative group">
+            <Carousel setApi={setApi} className="w-full relative group">
                 <CarouselContent>
                     {vehicleData.map((vehicle, i) => (
                         <CarouselItem key={i}>
@@ -314,7 +336,7 @@ export default function FreightLogisticsPage() {
                         <CardDescription>Urgent renewals and tasks for the selected vehicle.</CardDescription>
                     </CardHeader>
                     <CardContent className="text-sm space-y-2">
-                        {vehicleData[0].deadlines.map((deadline, j) => (
+                        {vehicleData[current].deadlines.map((deadline, j) => (
                             <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
                                 <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
                                 <span>{deadline.dueText}</span>
@@ -328,7 +350,7 @@ export default function FreightLogisticsPage() {
                         <CardDescription>A log of recent activities for the selected vehicle.</CardDescription>
                     </CardHeader>
                     <CardContent className="text-sm space-y-2">
-                        {vehicleData[0].activity.map((act, k) => (
+                        {vehicleData[current].activity.map((act, k) => (
                             <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
                                 <div className="font-medium flex items-center gap-2">
                                     <act.icon className="w-4 h-4" />
@@ -440,3 +462,4 @@ export default function FreightLogisticsPage() {
         </>
     );
 }
+

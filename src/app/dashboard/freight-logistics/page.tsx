@@ -23,6 +23,7 @@ import { type LucideIcon } from 'lucide-react';
 import React from 'react';
 import FeatureModal from '@/components/dashboard/feature-modal';
 import AllExpensesModal from '@/components/dashboard/all-expenses-modal';
+import NewShipmentModal from '@/components/dashboard/new-shipment-modal';
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -243,6 +244,7 @@ const getDynamicDeadlines = (vehicle: VehicleDataType): Deadline[] => {
 export default function FreightLogisticsPage() {
     const [selectedFeature, setSelectedFeature] = React.useState<AdvancedTool | null>(null);
     const [isExpensesModalOpen, setIsExpensesModalOpen] = React.useState(false);
+    const [isNewShipmentModalOpen, setIsNewShipmentModalOpen] = React.useState(false);
     const [api, setApi] = React.useState<CarouselApi>()
     const [current, setCurrent] = React.useState(0)
  
@@ -277,6 +279,10 @@ export default function FreightLogisticsPage() {
             open={isExpensesModalOpen}
             onOpenChange={setIsExpensesModalOpen}
             activities={currentVehicleData.activity}
+        />
+        <NewShipmentModal
+            open={isNewShipmentModalOpen}
+            onOpenChange={setIsNewShipmentModalOpen}
         />
         <div className="space-y-6">
              <div className="flex items-center justify-between">
@@ -367,7 +373,7 @@ export default function FreightLogisticsPage() {
                                         </CardHeader>
                                         <CardContent className="text-sm space-y-2">
                                             {getDynamicDeadlines(vehicle).slice(0, 3).map((deadline, j) => (
-                                                <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                                <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md transition-colors hover:bg-muted/80">
                                                     <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
                                                     <span>{deadline.dueText}</span>
                                                 </div>
@@ -380,7 +386,7 @@ export default function FreightLogisticsPage() {
                                         </CardHeader>
                                         <CardContent className="text-sm space-y-2">
                                             {vehicle.activity.slice(0, 3).map((act, k) => (
-                                                <div key={k} className="flex items-start justify-between p-2 bg-muted/50 rounded-md gap-2">
+                                                <div key={k} className="flex items-start justify-between p-2 bg-muted/50 rounded-md gap-2 transition-colors hover:bg-muted/80">
                                                     <div className="font-medium flex items-center gap-2">
                                                         <act.icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
                                                         <span className="flex-1">{act.description}</span>
@@ -488,7 +494,7 @@ export default function FreightLogisticsPage() {
                     </Table>
                 </CardContent>
                 <CardFooter className="justify-end">
-                    <Button>
+                    <Button onClick={() => setIsNewShipmentModalOpen(true)}>
                         <PlusCircle className="mr-2 h-4 w-4" />
                         New Shipment
                     </Button>

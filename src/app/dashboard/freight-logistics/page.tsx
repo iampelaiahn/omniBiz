@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users, Warehouse, ArrowRight, Award, Wrench, Smile, Banknote, Calendar, Fuel, CheckCircle, Gauge, CircleDollarSign, History, Utensils, SprayCan } from 'lucide-react';
@@ -26,7 +27,7 @@ import AllExpensesModal from '@/components/dashboard/all-expenses-modal';
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
   { id: 'SHP-002', origin: 'Chicago, IL', destination: 'Houston, TX', status: 'Delivered', date: '2024-10-25' },
-  { id: 'SHP-003', origin: 'Miami, FL', destination: 'Seattle, WA', status: 'Pending', date: '2024-10-27' },
+  { id: 'SHP-003', origin: 'Miami, FL', destination: 'Seattle, WA', status: 'Pending', date: '2-24-10-27' },
   { id: 'SHP-004', origin: 'Denver, CO', destination: 'Boston, MA', status: 'Delivered', date: '2024-10-24' },
   { id: 'SHP-005', origin: 'San Francisco, CA', destination: 'Phoenix, AZ', status: 'In Transit', date: '2024-10-26' },
 ];
@@ -95,11 +96,13 @@ const kpis = [
 
 export type Activity = { icon: LucideIcon; description: string; date: string };
 
+type Deadline = { title: string, icon: LucideIcon, dueText: string, iconColor: string };
+
 type VehicleDataType = {
   image: { src: string; alt: string; hint: string };
   cost: { perKm: number; total: number; breakdown: { name: string; value: number; color: string }[] };
   status: { odometer: number; distance: number; serviceDue: number; serviceInterval: number };
-  deadlines: { title: string, icon: LucideIcon, dueText: string, iconColor: string }[];
+  deadlines: Deadline[];
   activity: Activity[];
 };
 
@@ -215,6 +218,26 @@ const vehicleData: VehicleDataType[] = [
     ]
   }
 ];
+
+// Function to get dynamic deadlines including service alerts
+const getDynamicDeadlines = (vehicle: VehicleDataType): Deadline[] => {
+    const deadlines = [...vehicle.deadlines];
+    const serviceDueKm = vehicle.status.serviceDue;
+
+    if (serviceDueKm <= 2000) {
+        let iconColor = "text-yellow-500";
+        if (serviceDueKm <= 1000) {
+            iconColor = "text-red-500";
+        }
+        deadlines.unshift({
+            title: "Vehicle Service",
+            icon: Wrench,
+            dueText: `in ${serviceDueKm.toLocaleString()} km`,
+            iconColor: iconColor
+        });
+    }
+    return deadlines;
+};
 
 
 export default function FreightLogisticsPage() {
@@ -338,12 +361,12 @@ export default function FreightLogisticsPage() {
                                             </div>
                                         </CardContent>
                                     </Card>
-                                    <Card>
+                                     <Card>
                                         <CardHeader>
                                             <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
                                         </CardHeader>
                                         <CardContent className="text-sm space-y-2">
-                                            {vehicle.deadlines.map((deadline, j) => (
+                                            {getDynamicDeadlines(vehicle).slice(0, 3).map((deadline, j) => (
                                                 <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
                                                     <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
                                                     <span>{deadline.dueText}</span>
@@ -353,20 +376,20 @@ export default function FreightLogisticsPage() {
                                     </Card>
                                     <Card>
                                         <CardHeader>
-                                            <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
+                                            <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity</CardTitle>
                                         </CardHeader>
                                         <CardContent className="text-sm space-y-2">
-                                            {vehicle.activity.slice(0, 4).map((act, k) => (
-                                                <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                            {vehicle.activity.slice(0, 3).map((act, k) => (
+                                                <div key={k} className="flex items-start justify-between p-2 bg-muted/50 rounded-md gap-2">
                                                     <div className="font-medium flex items-center gap-2">
-                                                        <act.icon className="w-4 h-4" />
-                                                        <span>{act.description}</span>
+                                                        <act.icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                                                        <span className="flex-1">{act.description}</span>
                                                     </div>
-                                                    <span className="text-muted-foreground text-xs">{act.date}</span>
+                                                    <span className="text-muted-foreground text-xs whitespace-nowrap">{act.date}</span>
                                                 </div>
                                             ))}
                                         </CardContent>
-                                         <CardFooter className="justify-end">
+                                         <CardFooter className="justify-end !p-2">
                                             <Button variant="outline" size="sm" onClick={() => setIsExpensesModalOpen(true)}>
                                                 View All Expenses
                                                 <ArrowRight className="ml-2 h-4 w-4" />

@@ -23,9 +23,14 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
   const expenseActivities = activities.filter(act => act.description.includes('$'));
 
   const getAmountFromDescription = (description: string) => {
-    const match = description.match(/\$(\d+\.\d+)/);
+    const match = description.match(/\$([\d,]+\.\d+)/);
     return match ? match[0] : '-';
   }
+
+  const getDescriptionWithoutAmount = (description: string) => {
+    return description.split(':')[0];
+  }
+
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -55,7 +60,7 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
                         expenseActivities.map((activity, index) => (
                             <TableRow key={index}>
                                 <TableCell className="font-medium text-muted-foreground">{activity.date}</TableCell>
-                                <TableCell>{activity.description.split(':')[0]}</TableCell>
+                                <TableCell>{getDescriptionWithoutAmount(activity.description)}</TableCell>
                                 <TableCell className="text-right font-semibold">{getAmountFromDescription(activity.description)}</TableCell>
                             </TableRow>
                         ))

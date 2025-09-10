@@ -356,8 +356,11 @@ export default function FreightLogisticsPage() {
                     <CardContent className="text-sm space-y-2">
                         {vehicleData[0].activity.map((act, k) => (
                             <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
-                                <span className="font-medium flex items-center gap-2"><act.icon className="w-4 h-4" /> {act.description}</span>
-                                <span>{act.date}</span>
+                                <div className="font-medium flex items-center gap-2">
+                                    <act.icon className="w-4 h-4" />
+                                    <span>{act.description}</span>
+                                </div>
+                                <span className="text-muted-foreground">{act.date}</span>
                             </div>
                         ))}
                     </CardContent>

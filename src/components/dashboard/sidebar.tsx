@@ -47,10 +47,8 @@ export function DashboardSidebar() {
     <Sidebar collapsible="icon" className="border-r bg-sidebar">
         <SidebarHeader>
              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 flex-1">
-                    <LogoWithText />
-                </div>
-                <SidebarTrigger className="hidden md:flex mt-7" />
+                <LogoWithText />
+                <SidebarTrigger className="hidden md:flex" />
              </div>
         </SidebarHeader>
         <SidebarContent>

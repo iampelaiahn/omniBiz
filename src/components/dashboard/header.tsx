@@ -10,9 +10,11 @@ import { Search, Bell, LogOut, Settings, LifeBuoy, User, PanelLeft } from "lucid
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { useSidebar } from '@/components/ui/sidebar';
+import { LogoWithText } from '../logo';
+import { cn } from '@/lib/utils';
 
 export function DashboardHeader() {
-  const { toggleSidebar } = useSidebar();
+  const { toggleSidebar, state } = useSidebar();
   return (
     <header className="flex h-16 shrink-0 items-center border-b bg-background px-4 md:px-6 gap-4">
         <Button
@@ -24,6 +26,10 @@ export function DashboardHeader() {
             <PanelLeft />
             <span className="sr-only">Toggle Menu</span>
         </Button>
+
+        <div className={cn(state === 'collapsed' ? 'flex' : 'hidden', 'items-center gap-2 md:flex')}>
+            <LogoWithText />
+        </div>
         
         <div className="flex-1" />
         

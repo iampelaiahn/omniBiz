@@ -306,7 +306,47 @@ export default function FreightLogisticsPage() {
                 <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
             </Carousel>
-
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
+                        <CardDescription>Urgent renewals and tasks for the selected vehicle.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm space-y-2">
+                        {vehicleData[0].deadlines.map((deadline, j) => (
+                            <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
+                                <span>{deadline.dueText}</span>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
+                        <CardDescription>A log of recent activities for the selected vehicle.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm space-y-2">
+                        {vehicleData[0].activity.map((act, k) => (
+                            <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                <div className="font-medium flex items-center gap-2">
+                                    <act.icon className="w-4 h-4" />
+                                    <span>{act.description}</span>
+                                </div>
+                                <span className="text-muted-foreground">{act.date}</span>
+                            </div>
+                        ))}
+                    </CardContent>
+                     <CardFooter className="justify-end">
+                        <Button variant="outline" size="sm">
+                            View All Expenses
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </CardFooter>
+                </Card>
+            </div>
+            
             <Tabs defaultValue="kpis">
                 <TabsList className="grid w-full grid-cols-2 max-w-lg">
                     <TabsTrigger value="kpis">Key Performance Indicators</TabsTrigger>
@@ -353,46 +393,6 @@ export default function FreightLogisticsPage() {
                     </div>
                 </TabsContent>
             </Tabs>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                        <CardDescription>Urgent renewals and tasks for the selected vehicle.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="text-sm space-y-2">
-                        {vehicleData[0].deadlines.map((deadline, j) => (
-                            <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
-                                <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
-                                <span>{deadline.dueText}</span>
-                            </div>
-                        ))}
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                        <CardDescription>A log of recent activities for the selected vehicle.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="text-sm space-y-2">
-                        {vehicleData[0].activity.map((act, k) => (
-                            <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
-                                <div className="font-medium flex items-center gap-2">
-                                    <act.icon className="w-4 h-4" />
-                                    <span>{act.description}</span>
-                                </div>
-                                <span className="text-muted-foreground">{act.date}</span>
-                            </div>
-                        ))}
-                    </CardContent>
-                     <CardFooter className="justify-end">
-                        <Button variant="outline" size="sm">
-                            View All Expenses
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                        </Button>
-                    </CardFooter>
-                </Card>
-            </div>
 
             <Card>
                 <CardHeader>

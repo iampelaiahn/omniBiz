@@ -124,9 +124,16 @@ export default function POSManagerPage() {
                     <Card>
                         <CardContent className="border-2 border-dashed rounded-lg p-20 flex flex-col items-center justify-center text-center text-muted-foreground">
                             <TabletSmartphone className="w-16 h-16 mb-4" />
-                            <h2 className="text-xl font-semibold mb-2">No POS Selected</h2>
-                            <p>Please select a business from the dropdown above to manage its POS.</p>
-                            {posBusinesses.length === 0 && <p className="mt-2 text-sm">You do not have any businesses that use a Point of Sale system.</p>}
+                            <h2 className="text-xl font-semibold mb-2">Select a Business to Manage</h2>
+                            {posBusinesses.length > 0 ? (
+                                <p className="max-w-md">
+                                    Choose one of your POS-compatible businesses (Beverage Shop, Food Outlet, or Retail Store) from the dropdown above to manage its product catalog, settings, and more.
+                                </p>
+                            ) : (
+                                <p className="max-w-md">
+                                    You don't have any businesses that use a Point of Sale system. This manager is compatible with Beverage Shops, Food Outlets, and Retail Stores.
+                                </p>
+                            )}
                         </CardContent>
                     </Card>
                 ) : (
@@ -255,5 +262,3 @@ export default function POSManagerPage() {
         </>
     );
 }
-
-    

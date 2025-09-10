@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
-import { ChevronsLeft, PanelLeft } from "lucide-react"
+import { ChevronsRight, PanelLeft } from "lucide-react"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
@@ -276,7 +276,7 @@ const SidebarTrigger = React.forwardRef<
             onClick={toggleSidebar}
             {...props}
         >
-            <ChevronsLeft className="h-5 w-5 transition-transform duration-200 group-data-[state=collapsed]/sidebar-wrapper:rotate-180" />
+            <ChevronsRight className="h-5 w-5 transition-transform duration-200 group-data-[state=expanded]/sidebar-wrapper:rotate-180" />
             <span className="sr-only">{state === 'expanded' ? 'Collapse' : 'Expand'} Sidebar</span>
         </Button>
     )
@@ -760,5 +760,6 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
 
     

@@ -14,7 +14,7 @@ import { useSidebar } from '@/components/ui/sidebar';
 export function DashboardHeader() {
   const { toggleSidebar } = useSidebar();
   return (
-    <header className="flex h-16 shrink-0 items-center border-b bg-background px-4 md:px-6 gap-2">
+    <header className="flex h-16 shrink-0 items-center border-b bg-background px-4 md:px-6 gap-4">
         <Button
             variant="ghost"
             size="icon"
@@ -24,18 +24,22 @@ export function DashboardHeader() {
             <PanelLeft />
             <span className="sr-only">Toggle Menu</span>
         </Button>
-        <div className="w-full flex-1">
+        
+        <div className="flex-1" />
+        
+        <div className="w-full max-w-sm">
             <form>
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"
                         placeholder="Search..."
-                        className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                        className="w-full appearance-none bg-background pl-8 shadow-none"
                     />
                 </div>
             </form>
         </div>
+
         <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">Notifications</span>

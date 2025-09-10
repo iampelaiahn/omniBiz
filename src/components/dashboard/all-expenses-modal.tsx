@@ -1,5 +1,6 @@
 
 'use client';
+import * as React from "react"
 import {
   Dialog,
   DialogContent,
@@ -8,9 +9,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { type Activity } from "@/app/dashboard/freight-logistics/page";
-import { Banknote } from "lucide-react";
+import { Banknote, Calendar as CalendarIcon } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
-import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { Calendar } from "../ui/calendar";
+import { type DateRange } from "react-day-picker";
 
 interface AllExpensesModalProps {
   open: boolean;
@@ -20,7 +26,7 @@ interface AllExpensesModalProps {
 
 export default function AllExpensesModal({ open, onOpenChange, activities }: AllExpensesModalProps) {
   
-  const expenseActivities = activities.filter(act => act.description.includes('$'));
+  const [dateRange, setDateRange] = React.useState<DateRange | undefined>(undefined);
 
   const getAmountFromDescription = (description: string) => {
     const match = description.match(/\$([\d,]+\.\d+)/);
@@ -30,6 +36,25 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
   const getDescriptionWithoutAmount = (description: string) => {
     return description.split(':')[0];
   }
+
+  const allExpenseActivities = activities.filter(act => act.description.includes('$'));
+
+  const filteredExpenses = allExpenseActivities.filter(activity => {
+    if (!dateRange || (!dateRange.from && !dateRange.to)) {
+      return true;
+    }
+    const activityDate = new Date(activity.date);
+    if (dateRange.from && dateRange.to) {
+      return activityDate >= dateRange.from && activityDate <= dateRange.to;
+    }
+    if (dateRange.from) {
+      return activityDate >= dateRange.from;
+    }
+    if (dateRange.to) {
+      return activityDate <= dateRange.to;
+    }
+    return true;
+  });
 
 
   return (
@@ -46,7 +71,47 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
             A complete log of all recorded expenses for the selected vehicle.
           </DialogDescription>
         </DialogHeader>
-        <div className="max-h-[60vh] overflow-y-auto">
+
+        <div className="flex items-center justify-end">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="date"
+                  variant={"outline"}
+                  className={cn(
+                    "w-[300px] justify-start text-left font-normal",
+                    !dateRange && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {dateRange?.from ? (
+                    dateRange.to ? (
+                      <>
+                        {format(dateRange.from, "LLL dd, y")} -{" "}
+                        {format(dateRange.to, "LLL dd, y")}
+                      </>
+                    ) : (
+                      format(dateRange.from, "LLL dd, y")
+                    )
+                  ) : (
+                    <span>Pick a date range</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="end">
+                <Calendar
+                  initialFocus
+                  mode="range"
+                  defaultMonth={dateRange?.from}
+                  selected={dateRange}
+                  onSelect={setDateRange}
+                  numberOfMonths={2}
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+
+        <div className="max-h-[50vh] overflow-y-auto">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -56,8 +121,8 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
                     </TableRow>
                 </TableHeader>
                  <TableBody>
-                    {expenseActivities.length > 0 ? (
-                        expenseActivities.map((activity, index) => (
+                    {filteredExpenses.length > 0 ? (
+                        filteredExpenses.map((activity, index) => (
                             <TableRow key={index}>
                                 <TableCell className="font-medium text-muted-foreground">{activity.date}</TableCell>
                                 <TableCell>{getDescriptionWithoutAmount(activity.description)}</TableCell>
@@ -67,7 +132,7 @@ export default function AllExpensesModal({ open, onOpenChange, activities }: All
                     ) : (
                         <TableRow>
                             <TableCell colSpan={3} className="text-center h-24">
-                                No expenses logged for this vehicle.
+                                No expenses found for the selected period.
                             </TableCell>
                         </TableRow>
                     )}

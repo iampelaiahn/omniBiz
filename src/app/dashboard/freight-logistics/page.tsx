@@ -385,6 +385,12 @@ export default function FreightLogisticsPage() {
                             </div>
                         ))}
                     </CardContent>
+                     <CardFooter className="justify-end">
+                        <Button variant="outline" size="sm">
+                            View All Expenses
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </CardFooter>
                 </Card>
             </div>
 

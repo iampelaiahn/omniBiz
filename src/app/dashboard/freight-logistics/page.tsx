@@ -215,8 +215,8 @@ export default function FreightLogisticsPage() {
                 <CarouselContent>
                     {vehicleData.map((vehicle, i) => (
                         <CarouselItem key={i}>
-                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                                 <div className="relative w-full h-[400px] rounded-lg overflow-hidden">
+                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                                 <div className="relative w-full h-[400px] rounded-lg overflow-hidden lg:col-span-1">
                                     <Image
                                         src={vehicle.image.src}
                                         alt={vehicle.image.alt}
@@ -225,68 +225,59 @@ export default function FreightLogisticsPage() {
                                         data-ai-hint={vehicle.image.hint}
                                     />
                                  </div>
-                                <div className="grid grid-cols-2 gap-4 h-[400px]">
-                                    <Card className="col-span-2">
-                                        <CardHeader>
-                                            <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                        </CardHeader>
-                                        <CardContent className="flex gap-4 items-center">
-                                            <div className="w-24 h-24">
-                                                 <ResponsiveContainer width="100%" height="100%">
-                                                    <PieChart>
-                                                        <Pie data={vehicle.cost.breakdown} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                            {vehicle.cost.breakdown.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                        </Pie>
-                                                         <Tooltip
-                                                            content={({ active, payload }) => {
-                                                              if (active && payload && payload.length) {
-                                                                return (
-                                                                  <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                    <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                                  </div>
-                                                                );
-                                                              }
-                                                              return null;
-                                                            }}
-                                                        />
-                                                    </PieChart>
-                                                </ResponsiveContainer>
-                                            </div>
-                                            <div className="flex-1">
-                                                <p className="text-2xl font-bold">${vehicle.cost.perKm.toFixed(2)}/km</p>
-                                                <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                                <p className="text-lg font-semibold mt-2">${vehicle.cost.total.toFixed(2)}</p>
-                                                <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                    <Card>
-                                        <CardHeader>
-                                            <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <p className="text-xl font-bold">{vehicle.status.odometer.toLocaleString()} km</p>
+                                <Card className="lg:col-span-1 h-[400px] flex flex-col">
+                                    <CardHeader>
+                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="flex-grow flex flex-col justify-center gap-4 items-center">
+                                        <div className="w-24 h-24">
+                                             <ResponsiveContainer width="100%" height="100%">
+                                                <PieChart>
+                                                    <Pie data={vehicle.cost.breakdown} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
+                                                        {vehicle.cost.breakdown.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                                                    </Pie>
+                                                     <Tooltip
+                                                        content={({ active, payload }) => {
+                                                          if (active && payload && payload.length) {
+                                                            return (
+                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
+                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
+                                                              </div>
+                                                            );
+                                                          }
+                                                          return null;
+                                                        }}
+                                                    />
+                                                </PieChart>
+                                            </ResponsiveContainer>
+                                        </div>
+                                        <div className="flex-1 text-center">
+                                            <p className="text-2xl font-bold">${vehicle.cost.perKm.toFixed(2)}/km</p>
+                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
+                                            <p className="text-lg font-semibold mt-2">${vehicle.cost.total.toFixed(2)}</p>
+                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                <Card className="lg:col-span-1 h-[400px] flex flex-col">
+                                    <CardHeader>
+                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="flex-grow flex flex-col justify-center">
+                                        <div>
+                                            <p className="text-3xl font-bold">{vehicle.status.odometer.toLocaleString()} km</p>
                                             <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                            <p className="text-md font-semibold mt-2">{vehicle.status.distance.toLocaleString()} km</p>
+                                        </div>
+                                        <div className="mt-4">
+                                            <p className="text-xl font-semibold">{vehicle.status.distance.toLocaleString()} km</p>
                                             <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                            <p className="text-xs text-muted-foreground mt-2">Next Service Due: in {vehicle.status.serviceDue.toLocaleString()} km</p>
+                                        </div>
+                                        <div className="mt-4">
+                                            <p className="text-xs text-muted-foreground">Next Service Due: in {vehicle.status.serviceDue.toLocaleString()} km</p>
                                             <Progress value={((vehicle.status.serviceInterval - vehicle.status.serviceDue) / vehicle.status.serviceInterval) * 100} className="h-2 mt-1" />
-                                        </CardContent>
-                                    </Card>
-                                     <Card>
-                                        <CardHeader>
-                                            <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                        </CardHeader>
-                                        <CardContent className="text-xs space-y-2">
-                                            {vehicle.deadlines.map((deadline, j) => (
-                                                <div key={j} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                    <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
-                                                    <span>{deadline.dueText}</span>
-                                                </div>
-                                            ))}
-                                        </CardContent>
-                                    </Card>
-                                </div>
+                                        </div>
+                                    </CardContent>
+                                </Card>
                             </div>
                         </CarouselItem>
                     ))}
@@ -342,20 +333,36 @@ export default function FreightLogisticsPage() {
                 </TabsContent>
             </Tabs>
             
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                    <CardDescription>A log of recent activities for the selected vehicle. This will be made dynamic later.</CardDescription>
-                </CardHeader>
-                <CardContent className="text-sm space-y-2">
-                    {vehicleData[0].activity.map((act, k) => (
-                        <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
-                            <span className="font-medium flex items-center gap-2"><act.icon className="w-4 h-4" /> {act.description}</span>
-                            <span>{act.date}</span>
-                        </div>
-                    ))}
-                </CardContent>
-            </Card>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
+                        <CardDescription>Urgent renewals and tasks for the selected vehicle.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-xs space-y-2">
+                        {vehicleData[0].deadlines.map((deadline, j) => (
+                            <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
+                                <span>{deadline.dueText}</span>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
+                        <CardDescription>A log of recent activities for the selected vehicle.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm space-y-2">
+                        {vehicleData[0].activity.map((act, k) => (
+                            <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                                <span className="font-medium flex items-center gap-2"><act.icon className="w-4 h-4" /> {act.description}</span>
+                                <span>{act.date}</span>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+            </div>
 
             <Card>
                 <CardHeader>
@@ -402,5 +409,4 @@ export default function FreightLogisticsPage() {
         </div>
     );
 }
-
 

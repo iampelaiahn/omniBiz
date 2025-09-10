@@ -160,6 +160,7 @@ const vehicleData: VehicleDataType[] = [
     cost: { perKm: 0.28, total: 390.00, breakdown: [{ name: 'Fuel', value: 220.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 150.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 20, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 175300, distance: 2500, serviceDue: 500, serviceInterval: 7500 },
     deadlines: [
+      { title: "Road Tax", icon: Banknote, dueText: "due in 7 days", iconColor: "text-red-500" },
       { title: "Parts Warranty", icon: Wrench, dueText: "expires in 10 days", iconColor: "text-red-500" },
       { title: "Service Plan", icon: FileText, dueText: "renews in 45 days", iconColor: "text-yellow-500" }
     ],

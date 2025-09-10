@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users, Warehouse, ArrowRight, Award, Wrench, Smile, Banknote, Calendar, Fuel, CheckCircle, Gauge, CircleDollarSign, History } from 'lucide-react';
+import { Truck, Package, Clock, PlusCircle, Bot, Route,FileText, BarChart2, Star, ShieldCheck, Thermometer, Users, Warehouse, ArrowRight, Award, Wrench, Smile, Banknote, Calendar, Fuel, CheckCircle, Gauge, CircleDollarSign, History, Utensils, SprayCan } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -116,6 +116,7 @@ const vehicleData: VehicleDataType[] = [
       { icon: Fuel, description: "Fuel Expense: $50.00", date: "08 Sep 2025" },
       { icon: CheckCircle, description: "Trip Completed: #SH-1098", date: "06 Sep 2025" },
       { icon: Wrench, description: "Tyre Puncture Repair: $5.00", date: "02 Sep 2025" },
+      { icon: Banknote, description: "Toll Fee: $12.50", date: "01 Sep 2025" },
       { icon: Wrench, description: "Engine Service Logged", date: "29 Aug 2025" }
     ]
   },
@@ -130,8 +131,8 @@ const vehicleData: VehicleDataType[] = [
     activity: [
       { icon: Fuel, description: "Fuel Expense: $70.00", date: "10 Sep 2025" },
       { icon: CheckCircle, description: "Trip Completed: #SH-1102", date: "09 Sep 2025" },
-      { icon: Wrench, description: "Oil Change Service", date: "05 Sep 2025" },
-      { icon: Wrench, description: "Brake Pad Replacement", date: "01 Sep 2025" }
+      { icon: Wrench, description: "Oil Change Service: $45.00", date: "05 Sep 2025" },
+      { icon: Wrench, description: "Brake Pad Replacement: $150.00", date: "01 Sep 2025" }
     ]
   },
   {
@@ -143,9 +144,10 @@ const vehicleData: VehicleDataType[] = [
       { title: "Medical Check-up", icon: ShieldCheck, dueText: "in 120 days", iconColor: "text-green-500" }
     ],
     activity: [
-        { icon: Award, description: "Safety Bonus Awarded", date: "11 Sep 2025" },
+        { icon: Award, description: "Safety Bonus Awarded: $100.00", date: "11 Sep 2025" },
         { icon: CheckCircle, description: "Trip Completed: #SH-1105", date: "10 Sep 2025" },
         { icon: Fuel, description: "Fuel Expense: $65.00", date: "08 Sep 2025" },
+        { icon: Utensils, description: "Driver Meal Allowance: $25.00", date: "08 Sep 2025" },
         { icon: Smile, description: "Positive Customer Feedback", date: "07 Sep 2025" }
     ]
   },
@@ -158,8 +160,8 @@ const vehicleData: VehicleDataType[] = [
       { title: "Service Plan", icon: FileText, dueText: "renews in 45 days", iconColor: "text-yellow-500" }
     ],
     activity: [
-        { icon: Wrench, description: "Engine Overhaul", date: "12 Sep 2025" },
-        { icon: Wrench, description: "Transmission Fluid Change", date: "10 Sep 2025" },
+        { icon: Wrench, description: "Engine Overhaul: $1200.00", date: "12 Sep 2025" },
+        { icon: Wrench, description: "Transmission Fluid Change: $150.00", date: "10 Sep 2025" },
         { icon: Fuel, description: "Fuel Expense: $40.00", date: "05 Sep 2025" },
         { icon: CheckCircle, description: "Maintenance Test Passed", date: "01 Sep 2025" }
     ]
@@ -176,6 +178,7 @@ const vehicleData: VehicleDataType[] = [
         { icon: Star, description: "5-Star Delivery Rating", date: "14 Sep 2025" },
         { icon: CheckCircle, description: "Delivery Confirmed: #CUST-056", date: "13 Sep 2025" },
         { icon: Fuel, description: "Fuel Expense: $55.00", date: "11 Sep 2025" },
+        { icon: Banknote, description: "Parking Fee: $15.00", date: "11 Sep 2025" },
         { icon: CheckCircle, description: "Trip Completed: #SH-1110", date: "10 Sep 2025" }
     ]
   },
@@ -191,7 +194,7 @@ const vehicleData: VehicleDataType[] = [
         { icon: Route, description: "New Route Assigned", date: "15 Sep 2025" },
         { icon: CheckCircle, description: "Trip Completed: #SH-1112", date: "14 Sep 2025" },
         { icon: Fuel, description: "Fuel Expense: $60.00", date: "12 Sep 2025" },
-        { icon: Wrench, description: "Tyre Rotation", date: "09 Sep 2025" }
+        { icon: Wrench, description: "Tyre Rotation: $40.00", date: "09 Sep 2025" }
     ]
   },
   {
@@ -207,6 +210,7 @@ const vehicleData: VehicleDataType[] = [
         { icon: FileText, description: "Customs Paperwork Filed", date: "16 Sep 2025" },
         { icon: CheckCircle, description: "Border Crossing Successful", date: "15 Sep 2025" },
         { icon: Fuel, description: "Fuel Expense: $75.00", date: "14 Sep 2025" },
+        { icon: SprayCan, description: "Vehicle Cleaning: $25.00", date: "13 Sep 2025" },
         { icon: CheckCircle, description: "Trip Completed: #SH-1115", date: "13 Sep 2025" }
     ]
   }
@@ -471,3 +475,4 @@ export default function FreightLogisticsPage() {
         </>
     );
 }
+

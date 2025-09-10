@@ -17,6 +17,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { type LucideIcon } from 'lucide-react';
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -76,18 +77,122 @@ const kpis = [
     }
 ];
 
-const expenseData = [
-    { name: 'Fuel', value: 210.15, color: 'hsl(var(--primary))' },
-    { name: 'Maintenance', value: 90.10, color: 'hsl(var(--accent))' },
-    { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' },
+type VehicleDataType = {
+  image: { src: string; alt: string; hint: string };
+  cost: { perKm: number; total: number; breakdown: { name: string; value: number; color: string }[] };
+  status: { odometer: number; distance: number; serviceDue: number; serviceInterval: number };
+  deadlines: { title: string, icon: LucideIcon, dueText: string, iconColor: string }[];
+  activity: { icon: LucideIcon; description: string; date: string }[];
+};
+
+const vehicleData: VehicleDataType[] = [
+  {
+    image: { src: "https://picsum.photos/600/400?a=6", alt: "Vehicle financial analysis", hint: "financial charts" },
+    cost: { perKm: 0.25, total: 350.25, breakdown: [{ name: 'Fuel', value: 210.15, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 90.10, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 145890, distance: 2150, serviceDue: 1250, serviceInterval: 10000 },
+    deadlines: [
+      { title: "Insurance Renewal", icon: ShieldCheck, dueText: "in 25 days", iconColor: "text-yellow-500" },
+      { title: "Licensing Expires", icon: FileText, dueText: "in 40 days", iconColor: "text-yellow-500" }
+    ],
+    activity: [
+      { icon: Fuel, description: "Fuel Expense: $50.00", date: "08 Sep 2025" },
+      { icon: CheckCircle, description: "Trip Completed: #SH-1098", date: "06 Sep 2025" },
+      { icon: Wrench, description: "Tyre Puncture Repair: $5.00", date: "02 Sep 2025" },
+      { icon: Wrench, description: "Engine Service Logged", date: "29 Aug 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=2", alt: "Warehouse with packages", hint: "warehouse packages" },
+    cost: { perKm: 0.30, total: 420.50, breakdown: [{ name: 'Fuel', value: 250.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 120.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 88210, distance: 1800, serviceDue: 5200, serviceInterval: 10000 },
+    deadlines: [
+      { title: "Tax Payment Due", icon: Banknote, dueText: "in 15 days", iconColor: "text-red-500" },
+      { title: "Lease Agreement", icon: FileText, dueText: "in 60 days", iconColor: "text-yellow-500" }
+    ],
+    activity: [
+      { icon: Fuel, description: "Fuel Expense: $70.00", date: "10 Sep 2025" },
+      { icon: CheckCircle, description: "Trip Completed: #SH-1102", date: "09 Sep 2025" },
+      { icon: Wrench, description: "Oil Change Service", date: "05 Sep 2025" },
+      { icon: Wrench, description: "Brake Pad Replacement", date: "01 Sep 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=3", alt: "Truck driver in cabin", hint: "truck driver" },
+    cost: { perKm: 0.22, total: 310.80, breakdown: [{ name: 'Fuel', value: 180.30, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 80.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 205120, distance: 3200, serviceDue: 8800, serviceInterval: 15000 },
+    deadlines: [
+      { title: "Driver License", icon: Users, dueText: "in 90 days", iconColor: "text-green-500" },
+      { title: "Medical Check-up", icon: ShieldCheck, dueText: "in 120 days", iconColor: "text-green-500" }
+    ],
+    activity: [
+        { icon: Award, description: "Safety Bonus Awarded", date: "11 Sep 2025" },
+        { icon: CheckCircle, description: "Trip Completed: #SH-1105", date: "10 Sep 2025" },
+        { icon: Fuel, description: "Fuel Expense: $65.00", date: "08 Sep 2025" },
+        { icon: Smile, description: "Positive Customer Feedback", date: "07 Sep 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=4", alt: "Mechanic working on a truck engine", hint: "truck maintenance" },
+    cost: { perKm: 0.28, total: 390.00, breakdown: [{ name: 'Fuel', value: 220.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 150.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 20, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 175300, distance: 2500, serviceDue: 500, serviceInterval: 7500 },
+    deadlines: [
+      { title: "Parts Warranty", icon: Wrench, dueText: "expires in 10 days", iconColor: "text-red-500" },
+      { title: "Service Plan", icon: FileText, dueText: "renews in 45 days", iconColor: "text-yellow-500" }
+    ],
+    activity: [
+        { icon: Wrench, description: "Engine Overhaul", date: "12 Sep 2025" },
+        { icon: Wrench, description: "Transmission Fluid Change", date: "10 Sep 2025" },
+        { icon: Fuel, description: "Fuel Expense: $40.00", date: "05 Sep 2025" },
+        { icon: CheckCircle, description: "Maintenance Test Passed", date: "01 Sep 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=5", alt: "Customer signing for a delivery", hint: "customer delivery" },
+    cost: { perKm: 0.26, total: 360.75, breakdown: [{ name: 'Fuel', value: 200.25, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 100.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 60, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 95400, distance: 2800, serviceDue: 3200, serviceInterval: 10000 },
+    deadlines: [
+        { title: "Service Contract", icon: FileText, dueText: "renews in 50 days", iconColor: "text-yellow-500" },
+        { title: "Feedback Survey", icon: Smile, dueText: "send by 20th", iconColor: "text-green-500" }
+    ],
+    activity: [
+        { icon: Star, description: "5-Star Delivery Rating", date: "14 Sep 2025" },
+        { icon: CheckCircle, description: "Delivery Confirmed: #CUST-056", date: "13 Sep 2025" },
+        { icon: Fuel, description: "Fuel Expense: $55.00", date: "11 Sep 2025" },
+        { icon: CheckCircle, description: "Trip Completed: #SH-1110", date: "10 Sep 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=1", alt: "Freight truck on a highway", hint: "freight truck" },
+    cost: { perKm: 0.24, total: 330.00, breakdown: [{ name: 'Fuel', value: 200.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 80.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 120500, distance: 2200, serviceDue: 4500, serviceInterval: 10000 },
+    deadlines: [
+        { title: "Road Tax", icon: Banknote, dueText: "due in 5 days", iconColor: "text-red-500" },
+        { title: "Fleet Inspection", icon: ShieldCheck, dueText: "in 35 days", iconColor: "text-yellow-500" }
+    ],
+    activity: [
+        { icon: Route, description: "New Route Assigned", date: "15 Sep 2025" },
+        { icon: CheckCircle, description: "Trip Completed: #SH-1112", date: "14 Sep 2025" },
+        { icon: Fuel, description: "Fuel Expense: $60.00", date: "12 Sep 2025" },
+        { icon: Wrench, description: "Tyre Rotation", date: "09 Sep 2025" }
+    ]
+  },
+  {
+    image: { src: "https://picsum.photos/600/400?a=7", alt: "Compliance documents and checklist", hint: "compliance documents" },
+    cost: { perKm: 0.27, total: 375.20, breakdown: [{ name: 'Fuel', value: 215.20, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 95.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 65.00, color: 'hsl(var(--muted-foreground))' }] },
+    status: { odometer: 198600, distance: 2900, serviceDue: 7100, serviceInterval: 12000 },
+    deadlines: [
+        { title: "Safety Audit", icon: ShieldCheck, dueText: "in 20 days", iconColor: "text-yellow-500" },
+        { title: "Logbook Submission", icon: FileText, dueText: "due Friday", iconColor: "text-red-500" }
+    ],
+    activity: [
+        { icon: FileText, description: "Customs Paperwork Filed", date: "16 Sep 2025" },
+        { icon: CheckCircle, description: "Border Crossing Successful", date: "15 Sep 2025" },
+        { icon: Fuel, description: "Fuel Expense: $75.00", date: "14 Sep 2025" },
+        { icon: CheckCircle, description: "Trip Completed: #SH-1115", date: "13 Sep 2025" }
+    ]
+  }
 ];
 
-const recentActivity = [
-    { date: '08 Sep 2025', description: 'Fuel Expense: $50.00', icon: Fuel },
-    { date: '06 Sep 2025', description: 'Trip Completed: #SH-1098', icon: CheckCircle },
-    { date: '02 Sep 2025', description: 'Tyre Puncture Repair: $5.00', icon: Wrench },
-    { date: '29 Aug 2025', description: 'Engine Service Logged', icon: Wrench },
-];
 
 export default function FreightLogisticsPage() {
     return (
@@ -108,636 +213,96 @@ export default function FreightLogisticsPage() {
 
             <Carousel className="w-full relative group">
                 <CarouselContent>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                             <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=6"
-                                    alt="Vehicle financial analysis"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="financial charts"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
+                    {vehicleData.map((vehicle, i) => (
+                        <CarouselItem key={i}>
+                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                                 <div className="relative w-full h-[480px] rounded-lg overflow-hidden">
+                                    <Image
+                                        src={vehicle.image.src}
+                                        alt={vehicle.image.alt}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={vehicle.image.hint}
+                                    />
+                                 </div>
+                                <div className="grid grid-cols-2 gap-4 h-[480px]">
+                                    <Card className="col-span-2">
+                                        <CardHeader>
+                                            <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
+                                        </CardHeader>
+                                        <CardContent className="flex gap-4 items-center">
+                                            <div className="w-24 h-24">
+                                                 <ResponsiveContainer width="100%" height="100%">
+                                                    <PieChart>
+                                                        <Pie data={vehicle.cost.breakdown} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
+                                                            {vehicle.cost.breakdown.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
+                                                        </Pie>
+                                                         <Tooltip
+                                                            content={({ active, payload }) => {
+                                                              if (active && payload && payload.length) {
+                                                                return (
+                                                                  <div className="bg-background p-2 border rounded-lg shadow-lg">
+                                                                    <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
+                                                                  </div>
+                                                                );
+                                                              }
+                                                              return null;
+                                                            }}
+                                                        />
+                                                    </PieChart>
+                                                </ResponsiveContainer>
                                             </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                             <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=2"
-                                    alt="Warehouse with packages"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="warehouse packages"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
+                                            <div className="flex-1">
+                                                <p className="text-2xl font-bold">${vehicle.cost.perKm.toFixed(2)}/km</p>
+                                                <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
+                                                <p className="text-lg font-semibold mt-2">${vehicle.cost.total.toFixed(2)}</p>
+                                                <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
                                             </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
+                                        </CardContent>
+                                    </Card>
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <p className="text-xl font-bold">{vehicle.status.odometer.toLocaleString()} km</p>
+                                            <p className="text-xs text-muted-foreground">Current Odometer</p>
+                                            <p className="text-md font-semibold mt-2">{vehicle.status.distance.toLocaleString()} km</p>
+                                            <p className="text-xs text-muted-foreground">Distance (This Month)</p>
+                                            <p className="text-xs text-muted-foreground mt-2">Next Service Due: in {vehicle.status.serviceDue.toLocaleString()} km</p>
+                                            <Progress value={((vehicle.status.serviceInterval - vehicle.status.serviceDue) / vehicle.status.serviceInterval) * 100} className="h-2 mt-1" />
+                                        </CardContent>
+                                    </Card>
+                                     <Card>
+                                        <CardHeader>
+                                            <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
+                                        </CardHeader>
+                                        <CardContent className="text-xs space-y-2">
+                                            {vehicle.deadlines.map((deadline, j) => (
+                                                <div key={j} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
+                                                    <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
+                                                    <span>{deadline.dueText}</span>
+                                                </div>
+                                            ))}
+                                        </CardContent>
+                                    </Card>
+                                     <Card className="col-span-2">
+                                        <CardHeader>
+                                            <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
+                                        </CardHeader>
+                                        <CardContent className="text-xs space-y-1">
+                                            {vehicle.activity.map((act, k) => (
+                                                <div key={k} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
+                                                    <span className="font-medium flex items-center gap-2"><act.icon className="w-3 h-3" /> {act.description}</span>
+                                                    <span>{act.date}</span>
+                                                </div>
+                                            ))}
+                                        </CardContent>
+                                    </Card>
+                                </div>
                             </div>
-                        </div>
-                    </CarouselItem>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=3"
-                                    alt="Truck driver in cabin"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="truck driver"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
-                                            </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=4"
-                                    alt="Mechanic working on a truck engine"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="truck maintenance"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
-                                            </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
-                     <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=5"
-                                    alt="Customer signing for a delivery"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="customer delivery"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
-                                            </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400"
-                                    alt="Freight truck on a highway"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="freight truck"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
-                                            </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
-                    <CarouselItem>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <div className="relative w-full h-[300px] rounded-lg overflow-hidden">
-                                <Image
-                                    src="https://picsum.photos/600/400?a=7"
-                                    alt="Compliance documents and checklist"
-                                    fill
-                                    className="object-cover"
-                                    data-ai-hint="compliance documents"
-                                />
-                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex gap-4 items-center">
-                                        <div className="w-24 h-24">
-                                             <ResponsiveContainer width="100%" height="100%">
-                                                <PieChart>
-                                                    <Pie data={expenseData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={25} outerRadius={40} paddingAngle={2}>
-                                                        {expenseData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
-                                                    </Pie>
-                                                     <Tooltip
-                                                        content={({ active, payload }) => {
-                                                          if (active && payload && payload.length) {
-                                                            return (
-                                                              <div className="bg-background p-2 border rounded-lg shadow-lg">
-                                                                <p className="text-sm font-bold">{`${payload[0].name}: $${payload[0].value?.toLocaleString()}`}</p>
-                                                              </div>
-                                                            );
-                                                          }
-                                                          return null;
-                                                        }}
-                                                    />
-                                                </PieChart>
-                                            </ResponsiveContainer>
-                                        </div>
-                                        <div className="flex-1">
-                                            <p className="text-2xl font-bold">$0.25/km</p>
-                                            <p className="text-xs text-muted-foreground">Cost per Kilometer</p>
-                                            <p className="text-lg font-semibold mt-2">$350.25</p>
-                                            <p className="text-xs text-muted-foreground">Total Expenses (This Month)</p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-xl font-bold">145,890 km</p>
-                                        <p className="text-xs text-muted-foreground">Current Odometer</p>
-                                        <p className="text-md font-semibold mt-2">2,150 km</p>
-                                        <p className="text-xs text-muted-foreground">Distance (This Month)</p>
-                                        <p className="text-xs text-muted-foreground mt-2">Next Service Due: in 1,250 km</p>
-                                        <Progress value={(10000-1250)/10000 * 100} className="h-2 mt-1" />
-                                    </CardContent>
-                                </Card>
-                                 <Card>
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-yellow-500" /> Insurance Renewal</span>
-                                            <span>in 25 days</span>
-                                        </div>
-                                        <div className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                            <span className="font-medium flex items-center gap-2"><FileText className="w-4 h-4 text-yellow-500"/> Licensing Expires</span>
-                                            <span>in 40 days</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                 <Card className="col-span-2">
-                                    <CardHeader>
-                                        <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="text-xs space-y-2">
-                                        {recentActivity.map((activity, index) => (
-                                            <div key={index} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                <span className="font-medium flex items-center gap-2"><activity.icon className="w-3 h-3" /> {activity.description}</span>
-                                                <span>{activity.date}</span>
-                                            </div>
-                                        ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </CarouselItem>
+                        </CarouselItem>
+                    ))}
                 </CarouselContent>
                 <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -834,9 +399,4 @@ export default function FreightLogisticsPage() {
             </Card>
         </div>
     );
-    
-    
-
-    
-
-    
+}

@@ -260,7 +260,7 @@ export default function FreightLogisticsPage() {
                     {vehicleData.map((vehicle, i) => (
                         <CarouselItem key={i}>
                              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-                                 <div className="relative w-full h-[400px] rounded-lg overflow-hidden lg:col-span-1">
+                                 <div className="relative w-full h-[300px] rounded-lg overflow-hidden lg:col-span-1">
                                     <Image
                                         src={vehicle.image.src}
                                         alt={vehicle.image.alt}
@@ -269,7 +269,7 @@ export default function FreightLogisticsPage() {
                                         data-ai-hint={vehicle.image.hint}
                                     />
                                  </div>
-                                <Card className="lg:col-span-1 h-[400px] flex flex-col">
+                                <Card className="lg:col-span-1 h-[300px] flex flex-col">
                                     <CardHeader>
                                         <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
                                     </CardHeader>
@@ -303,7 +303,7 @@ export default function FreightLogisticsPage() {
                                         </div>
                                     </CardContent>
                                 </Card>
-                                <Card className="lg:col-span-1 h-[400px] flex flex-col">
+                                <Card className="lg:col-span-1 h-[300px] flex flex-col">
                                     <CardHeader>
                                         <CardTitle className="text-sm flex items-center gap-2"><Gauge className="w-4 h-4" /> Operational Status</CardTitle>
                                     </CardHeader>

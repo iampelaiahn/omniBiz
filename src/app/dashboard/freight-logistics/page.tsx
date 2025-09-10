@@ -21,6 +21,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { type LucideIcon } from 'lucide-react';
 import React from 'react';
 import FeatureModal from '@/components/dashboard/feature-modal';
+import AllExpensesModal from '@/components/dashboard/all-expenses-modal';
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -92,12 +93,14 @@ const kpis = [
     }
 ];
 
+export type Activity = { icon: LucideIcon; description: string; date: string };
+
 type VehicleDataType = {
   image: { src: string; alt: string; hint: string };
   cost: { perKm: number; total: number; breakdown: { name: string; value: number; color: string }[] };
   status: { odometer: number; distance: number; serviceDue: number; serviceInterval: number };
   deadlines: { title: string, icon: LucideIcon, dueText: string, iconColor: string }[];
-  activity: { icon: LucideIcon; description: string; date: string }[];
+  activity: Activity[];
 };
 
 const vehicleData: VehicleDataType[] = [
@@ -212,6 +215,7 @@ const vehicleData: VehicleDataType[] = [
 
 export default function FreightLogisticsPage() {
     const [selectedFeature, setSelectedFeature] = React.useState<AdvancedTool | null>(null);
+    const [isExpensesModalOpen, setIsExpensesModalOpen] = React.useState(false);
     const [api, setApi] = React.useState<CarouselApi>()
     const [current, setCurrent] = React.useState(0)
  
@@ -233,12 +237,19 @@ export default function FreightLogisticsPage() {
         }
     }, [api])
 
+    const currentVehicleData = vehicleData[current];
+
     return (
         <>
         <FeatureModal
             feature={selectedFeature}
             open={!!selectedFeature}
             onOpenChange={(isOpen) => !isOpen && setSelectedFeature(null)}
+        />
+        <AllExpensesModal
+            open={isExpensesModalOpen}
+            onOpenChange={setIsExpensesModalOpen}
+            activities={currentVehicleData.activity}
         />
         <div className="space-y-6">
              <div className="flex items-center justify-between">
@@ -341,18 +352,18 @@ export default function FreightLogisticsPage() {
                                             <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
                                         </CardHeader>
                                         <CardContent className="text-sm space-y-2">
-                                            {vehicle.activity.map((act, k) => (
+                                            {vehicle.activity.slice(0, 4).map((act, k) => (
                                                 <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
                                                     <div className="font-medium flex items-center gap-2">
                                                         <act.icon className="w-4 h-4" />
                                                         <span>{act.description}</span>
                                                     </div>
-                                                    <span className="text-muted-foreground">{act.date}</span>
+                                                    <span className="text-muted-foreground text-xs">{act.date}</span>
                                                 </div>
                                             ))}
                                         </CardContent>
                                          <CardFooter className="justify-end">
-                                            <Button variant="outline" size="sm">
+                                            <Button variant="outline" size="sm" onClick={() => setIsExpensesModalOpen(true)}>
                                                 View All Expenses
                                                 <ArrowRight className="ml-2 h-4 w-4" />
                                             </Button>

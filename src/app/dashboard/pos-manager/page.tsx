@@ -87,8 +87,8 @@ export default function POSManagerPage() {
                                 <PopoverContent className="w-[250px] p-0">
                                     <Command>
                                         <CommandInput placeholder="Search business..." />
-                                        <CommandEmpty>No business found.</CommandEmpty>
                                         <CommandList>
+                                            <CommandEmpty>No business found.</CommandEmpty>
                                             <CommandGroup>
                                                 {posBusinesses.map((business) => {
                                                     const BusinessIcon = business.icon;
@@ -126,6 +126,7 @@ export default function POSManagerPage() {
                             <TabletSmartphone className="w-16 h-16 mb-4" />
                             <h2 className="text-xl font-semibold mb-2">No POS Selected</h2>
                             <p>Please select a business from the dropdown above to manage its POS.</p>
+                            {posBusinesses.length === 0 && <p className="mt-2 text-sm">You do not have any businesses that use a Point of Sale system.</p>}
                         </CardContent>
                     </Card>
                 ) : (
@@ -254,3 +255,5 @@ export default function POSManagerPage() {
         </>
     );
 }
+
+    

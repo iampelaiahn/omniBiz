@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/carousel"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { type LucideIcon } from 'lucide-react';
+import React from 'react';
+import FeatureModal from '@/components/dashboard/feature-modal';
 
 const shipments = [
   { id: 'SHP-001', origin: 'New York, NY', destination: 'Los Angeles, CA', status: 'In Transit', date: '2024-10-26' },
@@ -27,26 +29,38 @@ const shipments = [
   { id: 'SHP-005', origin: 'San Francisco, CA', destination: 'Phoenix, AZ', status: 'In Transit', date: '2024-10-26' },
 ];
 
-const advancedTools = [
+type AdvancedTool = {
+    title: string;
+    description: string;
+    icon: LucideIcon;
+    longDescription?: string;
+};
+
+
+const advancedTools: AdvancedTool[] = [
     {
         title: "AI-Powered Route Optimization",
         description: "Calculates the most efficient routes by analyzing traffic, weather, and delivery windows in real-time.",
-        icon: Bot
+        icon: Bot,
+        longDescription: "Our advanced AI algorithms analyze multiple data points including real-time traffic from Google Maps, weather forecasts, and historical delivery data to suggest the optimal route for each shipment. This not only reduces fuel costs but also improves on-time delivery rates and driver satisfaction by avoiding unnecessary delays."
     },
     {
         title: "Real-Time Shipment & IoT Tracking",
         description: "Monitor location, temperature, and humidity with integrated IoT sensors for sensitive goods.",
-        icon: Thermometer
+        icon: Thermometer,
+        longDescription: "For high-value or perishable goods, our IoT integration provides peace of mind. Small, battery-powered sensors placed in your shipments stream data to your dashboard, giving you live updates on location, internal temperature, humidity levels, and even shock detection. Set custom alerts to be notified instantly if conditions go outside your desired range."
     },
      {
         title: "Automated Document Management",
         description: "Generate and manage bills of lading, customs forms, and invoices automatically to reduce errors.",
-        icon: FileText
+        icon: FileText,
+        longDescription: "Say goodbye to manual paperwork. OmniBiz automatically generates all necessary shipping documents based on shipment data. Bills of lading, commercial invoices, and customs declarations are created in a standardized format, minimizing the risk of costly errors and delays at borders. All documents are stored digitally and are easily accessible."
     },
     {
         title: "Predictive Analytics & Risk Management",
         description: "Forecast potential delays and disruptions, allowing for proactive issue resolution.",
-        icon: ShieldCheck
+        icon: ShieldCheck,
+        longDescription: "Our system uses machine learning to identify potential risks before they become problems. By analyzing historical data and current trends, it can predict the likelihood of delays due to weather, port congestion, or vehicle maintenance issues. This allows your team to proactively communicate with customers and reroute shipments to mitigate impact."
     }
 ]
 
@@ -195,7 +209,14 @@ const vehicleData: VehicleDataType[] = [
 
 
 export default function FreightLogisticsPage() {
+    const [selectedFeature, setSelectedFeature] = React.useState<AdvancedTool | null>(null);
     return (
+        <>
+        <FeatureModal
+            feature={selectedFeature}
+            open={!!selectedFeature}
+            onOpenChange={(isOpen) => !isOpen && setSelectedFeature(null)}
+        />
         <div className="space-y-6">
              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -203,7 +224,7 @@ export default function FreightLogisticsPage() {
                         <Truck className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                        <h1 className="text-3xl font-bold font-headline">Freight & Logistics</h1>
+                        <h1 className="text-3xl font-bold font-headline">Freight &amp; Logistics</h1>
                         <p className="text-muted-foreground">
                             Manage shipments, vehicles, and drivers with advanced tools and KPIs.
                         </p>
@@ -325,7 +346,7 @@ export default function FreightLogisticsPage() {
                                     <p className="text-sm text-muted-foreground">{tool.description}</p>
                                 </CardContent>
                                 <CardFooter>
-                                    <Button variant="outline" size="sm">Learn More</Button>
+                                    <Button variant="outline" size="sm" onClick={() => setSelectedFeature(tool)}>Learn More</Button>
                                 </CardFooter>
                             </Card>
                         ))}
@@ -339,7 +360,7 @@ export default function FreightLogisticsPage() {
                         <CardTitle className="text-sm flex items-center gap-2"><Calendar className="w-4 h-4" /> Upcoming Deadlines</CardTitle>
                         <CardDescription>Urgent renewals and tasks for the selected vehicle.</CardDescription>
                     </CardHeader>
-                    <CardContent className="text-xs space-y-2">
+                    <CardContent className="text-sm space-y-2">
                         {vehicleData[0].deadlines.map((deadline, j) => (
                             <div key={j} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
                                 <span className={`font-medium flex items-center gap-2`}><deadline.icon className={`w-4 h-4 ${deadline.iconColor}`} /> {deadline.title}</span>
@@ -410,6 +431,6 @@ export default function FreightLogisticsPage() {
                 </CardFooter>
             </Card>
         </div>
+        </>
     );
 }
-

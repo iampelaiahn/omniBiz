@@ -11,7 +11,8 @@ import {
     TabletSmartphone,
     Share2,
     BrainCircuit,
-    Rocket
+    Rocket,
+    PanelLeft
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from '@/lib/utils';
@@ -27,7 +28,7 @@ export function DashboardSidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const selectedBusinesses = searchParams.get('businesses')?.split(',') || [];
-  const { state } = useSidebar();
+  const { state, toggleSidebar } = useSidebar();
 
   const isActive = (href: string) => {
     if (href === '/dashboard') {
@@ -46,9 +47,17 @@ export function DashboardSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r bg-sidebar">
         <SidebarHeader>
-             <div className="flex flex-col items-start gap-y-4">
-                <LogoWithText />
-                <SidebarTrigger className="hidden md:flex" />
+             <div className="flex items-center justify-between">
+                {state === 'expanded' && <LogoWithText />}
+                 <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 hidden md:flex"
+                    onClick={toggleSidebar}
+                >
+                    <PanelLeft />
+                    <span className="sr-only">{state === 'expanded' ? 'Collapse' : 'Expand'} Sidebar</span>
+                </Button>
              </div>
         </SidebarHeader>
         <SidebarContent>

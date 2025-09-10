@@ -50,7 +50,7 @@ export function DashboardSidebar() {
                 <div className="flex items-center gap-2 flex-1">
                     <LogoWithText />
                 </div>
-                <SidebarTrigger className="hidden md:flex" />
+                <SidebarTrigger className="hidden md:flex mt-5" />
              </div>
         </SidebarHeader>
         <SidebarContent>

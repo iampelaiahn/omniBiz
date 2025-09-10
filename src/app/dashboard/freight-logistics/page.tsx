@@ -87,7 +87,7 @@ type VehicleDataType = {
 
 const vehicleData: VehicleDataType[] = [
   {
-    image: { src: "https://picsum.photos/600/400?a=6", alt: "Vehicle financial analysis", hint: "financial charts" },
+    image: { src: "https://picsum.photos/seed/1/600/400", alt: "Vehicle financial analysis", hint: "financial charts" },
     cost: { perKm: 0.25, total: 350.25, breakdown: [{ name: 'Fuel', value: 210.15, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 90.10, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 145890, distance: 2150, serviceDue: 1250, serviceInterval: 10000 },
     deadlines: [
@@ -102,7 +102,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=2", alt: "Warehouse with packages", hint: "warehouse packages" },
+    image: { src: "https://picsum.photos/seed/2/600/400", alt: "Warehouse with packages", hint: "warehouse packages" },
     cost: { perKm: 0.30, total: 420.50, breakdown: [{ name: 'Fuel', value: 250.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 120.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 88210, distance: 1800, serviceDue: 5200, serviceInterval: 10000 },
     deadlines: [
@@ -117,7 +117,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=3", alt: "Truck driver in cabin", hint: "truck driver" },
+    image: { src: "https://picsum.photos/seed/3/600/400", alt: "Truck driver in cabin", hint: "truck driver" },
     cost: { perKm: 0.22, total: 310.80, breakdown: [{ name: 'Fuel', value: 180.30, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 80.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 205120, distance: 3200, serviceDue: 8800, serviceInterval: 15000 },
     deadlines: [
@@ -132,7 +132,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=4", alt: "Mechanic working on a truck engine", hint: "truck maintenance" },
+    image: { src: "https://picsum.photos/seed/4/600/400", alt: "Mechanic working on a truck engine", hint: "truck maintenance" },
     cost: { perKm: 0.28, total: 390.00, breakdown: [{ name: 'Fuel', value: 220.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 150.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 20, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 175300, distance: 2500, serviceDue: 500, serviceInterval: 7500 },
     deadlines: [
@@ -147,7 +147,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=5", alt: "Customer signing for a delivery", hint: "customer delivery" },
+    image: { src: "https://picsum.photos/seed/5/600/400", alt: "Customer signing for a delivery", hint: "customer delivery" },
     cost: { perKm: 0.26, total: 360.75, breakdown: [{ name: 'Fuel', value: 200.25, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 100.50, color: 'hsl(var(--accent))' }, { name: 'Other', value: 60, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 95400, distance: 2800, serviceDue: 3200, serviceInterval: 10000 },
     deadlines: [
@@ -162,7 +162,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=1", alt: "Freight truck on a highway", hint: "freight truck" },
+    image: { src: "https://picsum.photos/seed/6/600/400", alt: "Freight truck on a highway", hint: "freight truck" },
     cost: { perKm: 0.24, total: 330.00, breakdown: [{ name: 'Fuel', value: 200.00, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 80.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 50, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 120500, distance: 2200, serviceDue: 4500, serviceInterval: 10000 },
     deadlines: [
@@ -177,7 +177,7 @@ const vehicleData: VehicleDataType[] = [
     ]
   },
   {
-    image: { src: "https://picsum.photos/600/400?a=7", alt: "Compliance documents and checklist", hint: "compliance documents" },
+    image: { src: "https://picsum.photos/seed/7/600/400", alt: "Compliance documents and checklist", hint: "compliance documents" },
     cost: { perKm: 0.27, total: 375.20, breakdown: [{ name: 'Fuel', value: 215.20, color: 'hsl(var(--primary))' }, { name: 'Maintenance', value: 95.00, color: 'hsl(var(--accent))' }, { name: 'Other', value: 65.00, color: 'hsl(var(--muted-foreground))' }] },
     status: { odometer: 198600, distance: 2900, serviceDue: 7100, serviceInterval: 12000 },
     deadlines: [
@@ -216,7 +216,7 @@ export default function FreightLogisticsPage() {
                     {vehicleData.map((vehicle, i) => (
                         <CarouselItem key={i}>
                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                                 <div className="relative w-full h-[480px] rounded-lg overflow-hidden">
+                                 <div className="relative w-full h-[400px] rounded-lg overflow-hidden">
                                     <Image
                                         src={vehicle.image.src}
                                         alt={vehicle.image.alt}
@@ -225,7 +225,7 @@ export default function FreightLogisticsPage() {
                                         data-ai-hint={vehicle.image.hint}
                                     />
                                  </div>
-                                <div className="grid grid-cols-2 gap-4 h-[480px]">
+                                <div className="grid grid-cols-2 gap-4 h-[400px]">
                                     <Card className="col-span-2">
                                         <CardHeader>
                                             <CardTitle className="text-base flex items-center gap-2"><CircleDollarSign className="w-5 h-5 text-primary"/> Cost Analysis</CardTitle>
@@ -286,19 +286,6 @@ export default function FreightLogisticsPage() {
                                             ))}
                                         </CardContent>
                                     </Card>
-                                     <Card className="col-span-2">
-                                        <CardHeader>
-                                            <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
-                                        </CardHeader>
-                                        <CardContent className="text-xs space-y-1">
-                                            {vehicle.activity.map((act, k) => (
-                                                <div key={k} className="flex items-center justify-between p-1 bg-muted/50 rounded-md">
-                                                    <span className="font-medium flex items-center gap-2"><act.icon className="w-3 h-3" /> {act.description}</span>
-                                                    <span>{act.date}</span>
-                                                </div>
-                                            ))}
-                                        </CardContent>
-                                    </Card>
                                 </div>
                             </div>
                         </CarouselItem>
@@ -354,6 +341,21 @@ export default function FreightLogisticsPage() {
                     </div>
                 </TabsContent>
             </Tabs>
+            
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-sm flex items-center gap-2"><History className="w-4 h-4" /> Recent Activity Log</CardTitle>
+                    <CardDescription>A log of recent activities for the selected vehicle. This will be made dynamic later.</CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm space-y-2">
+                    {vehicleData[0].activity.map((act, k) => (
+                        <div key={k} className="flex items-center justify-between p-2 bg-muted/50 rounded-md">
+                            <span className="font-medium flex items-center gap-2"><act.icon className="w-4 h-4" /> {act.description}</span>
+                            <span>{act.date}</span>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
 
             <Card>
                 <CardHeader>
@@ -400,3 +402,5 @@ export default function FreightLogisticsPage() {
         </div>
     );
 }
+
+
